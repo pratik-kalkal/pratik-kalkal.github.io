@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pratikkalkal.fyi/sitemap.xml

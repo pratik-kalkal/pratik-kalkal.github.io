@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verilog PWM generator from switching angles | Pratik Kalkal</title><meta name="description" content="Free Verilog generator: turn SHE or SHM switching angles into three-phase FPGA gate signals with dead time and a test bench."><link rel="canonical" href="https://pratikkalkal.fyi/calc-verilog.html">
+<meta property="og:title" content="Verilog PWM generator from switching angles | Pratik Kalkal"><meta property="og:description" content="Free Verilog generator: turn SHE or SHM switching angles into three-phase FPGA gate signals with dead time and a test bench."><meta property="og:url" content="https://pratikkalkal.fyi/calc-verilog.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Pratik Kalkal"><meta property="og:image" content="https://pratikkalkal.fyi/img/og/calc-verilog.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300274c'/%3E%3Cpath d='M4 21V11h6v10h4V11h4v10h4V11h6' fill='none' stroke='%23ffcb05' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/sans-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=b8782600"></head>
+<body><header><div class="w"><a class="name" href="index.html">Pratik Kalkal</a><nav id="nav" aria-label="Main"><a href="research.html">Research</a><a href="converters.html">Converters</a><a href="hardware.html">Hardware</a><a href="control.html">FPGA &amp; DSP</a><a href="publications.html">Publications</a><a href="calculators.html" aria-current=page>Tools</a><a href="awards.html">Awards</a><a href="videos.html">Videos</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main><style>.cg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px clamp(28px,4vw,56px);align-items:start;margin-top:32px}.fm label{display:block;font-size:.92rem;color:var(--soft);margin-top:14px}.fm input:not([type=checkbox]),.fm select{display:block;width:100%;min-height:46px;margin-top:6px;padding:9px 12px;border:1px solid #3b5a77;border-radius:6px;background:var(--bg);color:var(--ink);font:500 1rem "IBM Plex Mono",monospace}.fm .ck{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink)}.fm .ck input{width:20px;height:20px;accent-color:var(--sig)}.er{color:#ff9d8a;font-size:.92rem;margin-top:10px}
+.st{list-style:none;padding:0;margin-top:28px}.st li{border-top:1px solid var(--line);padding-block:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px}.st h3{font-size:1.15rem}.st li p{margin-top:0}.st li p:nth-child(2){grid-row:2;color:var(--soft)}.st .q{grid-column:2;grid-row:1}.st .v{grid-column:2;grid-row:2;font-size:.95rem;color:var(--soft)}.st .v b{color:var(--ink)}.st .no{color:#a33a0c}
+.tb{overflow-x:auto;margin-top:18px}.tb table{width:100%;border-collapse:collapse}.tb th{text-align:left;font-weight:600;padding:10px 14px 10px 0}.tb td{padding:10px 14px 10px 0;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.tb .me td{font-weight:600;background:#fff6cf}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.tb table{font-size:.88rem}.tb th,.tb td{padding-right:8px}.st .v{margin-top:6px!important}.st li{grid-template-columns:minmax(0,1fr)}.st li>*{grid-column:1!important;grid-row:auto!important}}.fm textarea{display:block;width:100%;margin-top:6px;padding:9px 12px;border:1px solid #3b5a77;border-radius:6px;background:var(--bg);color:var(--ink);font:500 1rem/1.5 "IBM Plex Mono",monospace;resize:vertical}.vc{margin-top:18px;max-height:560px;overflow:auto;padding:20px;border-radius:10px;background:#00162c;color:#d9e6f2;font:400 .82rem/1.6 "IBM Plex Mono",monospace;white-space:pre}.vc:focus-visible{outline:3px solid var(--sig)}</style><section><div class="w"><p style="margin-bottom:18px"><a href="calculators.html">All tools</a></p><h1>Verilog from switching angles</h1><p class="soft" style="margin-top:18px;font-size:1.1rem">Turn a set of angles into gate signals for a three-phase inverter, with dead time and a test bench.</p><div class="cg" style="margin-top:44px"><div class="panel fm"><h3>Your pattern</h3><label for="an">Switching angles in the first quarter, in degrees<textarea id="an" rows="4" spellcheck="false">12.0177, 23.2650, 31.2944, 45.8844, 51.9755</textarea></label><p style="font-size:.9rem;margin-top:8px"><a href="calc-she.html">Find angles with the SHE calculator</a></p><label class="ck"><input type="checkbox" id="sw">Swap top and bottom gates</label><label for="fr">Output frequency (Hz)<input id="fr" type="number" inputmode="decimal" step="any" value="60" ></label><label for="ck">FPGA clock (MHz)<input id="ck" type="number" inputmode="decimal" step="any" value="100" ></label><label for="dz">Dead time (ns)<input id="dz" type="number" inputmode="decimal" step="any" value="500" ></label><p class="er" id="er" role="status"></p></div><div><div class="panel" style="margin-bottom:24px"><h3>Upper gate signals</h3><p>One cycle, before dead time is added.</p><canvas id="gr" role="img" aria-label="Upper gate signals of the three phases over one cycle"></canvas></div><ol class="st"><li><h3>One cycle</h3><p>A counter runs from 0 to N − 1. N is a multiple of 6, so the phases are exactly 120° apart.</p><p class="mono q" id="q1">N = f<sub>clock</sub> / f<sub>out</sub></p><p class="mono v" id="t1" aria-live="polite"></p></li><li><h3>Angles to ticks</h3><p>Each angle becomes a number that the counter is compared with.</p><p class="mono q" id="q2">tick = α / 360° · N</p><p class="mono v" id="t2" aria-live="polite"></p></li><li><h3>Dead time</h3><p>Both switches of a leg stay off for this long after every change.</p><p class="mono q" id="q3">ticks = t · f<sub>clock</sub>, rounded up</p><p class="mono v" id="t3" aria-live="polite"></p></li><li><h3>Shortest pulse</h3><p>It must be clearly longer than the dead time.</p><p class="mono q" id="q4">the smallest gap between two edges</p><p class="mono v" id="t4" aria-live="polite"></p></li></ol><h3 style="margin-top:36px">Your code</h3><div class="row" style="margin-top:14px"><button class="btn main" id="dv" type="button">Download angle_pwm.v</button><button class="btn" id="db" type="button">Download test bench</button><button class="btn" id="cp" type="button">Copy the code</button></div><pre class="vc" tabindex="0" role="region" aria-label="Generated Verilog code"><code id="vc"></code></pre><p class="soft" style="margin-top:16px;font-size:.94rem">Fixed angles at a fixed frequency. It has no protection, no start-up sequence and no closed loop, so add those for a real inverter. Run the test bench first, then check the gate signals on an oscilloscope, and only then connect a low DC voltage. How long should the dead time be? <a href="calc-gate.html">Work it out here</a>.</p></div></div></div></section><section class="fb" data-page="calc-verilog" data-url="https://script.google.com/macros/s/AKfycbwoWpuuXn3Snm8z9JSBqszbfgVrHW5hxaYBiI3-5lAl1nbCJAEm9N3KhHbihSmuJjcj/exec"><div class="w"><h2>Was this useful?</h2><div class="row"><button class="btn" type="button" data-v="yes">Yes</button><button class="btn" type="button" data-v="no">No</button></div><form hidden><label for="fbt">Found a mistake, or want something added?</label><textarea id="fbt" maxlength="1500" rows="4"></textarea><button class="btn main" type="submit">Send</button></form><p role="status"></p></div></section></main>
+<footer><div class="w"><div><h2>Get in touch</h2><p>Research collaboration, power converters, hardware, digital control or PowerWave X.</p><a class="mail" href="mailto:pratikkalkal@ieee.org">pratikkalkal@ieee.org</a><div class="row"><a class="btn main" href="contact.html">Send a message</a><a class="btn" href="contact.html#resume">Request my resume</a><button class="btn" id="copy" type="button">Copy email address</button></div></div>
+<ul><li><a href="https://scholar.google.com/citations?user=KodyhLMAAAAJ">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-7229-2805">ORCID</a></li><li><a href="https://ieeexplore.ieee.org/author/37086247723">IEEE Xplore</a></li><li><a href="https://www.linkedin.com/in/pratik-kalkal-738b09a8">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Pratik-Kalkal">ResearchGate</a></li></ul><small><span id="vis" hidden><b id="visn"></b> visits to this website</span>© 2026 Pratik Kalkal. Visits are counted without cookies.</small></div></footer>
+<script src="site.js?v=402931fc"></script><script>{const $=i=>document.getElementById(i),PI=Math.PI,f=(v,d=2)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}),set=(i,h,bad)=>{$(i).innerHTML=h;if(bad!==undefined)$(i).className='mono v'+(bad?' no':'')},num=(i,z)=>{const v=parseFloat($(i).value);return isFinite(v)&&(v>0||(z&&v===0))?v:NaN},sg=(v,n=3)=>v===0?'0':Number(v.toPrecision(n)).toLocaleString('en-US',{maximumFractionDigits:6});
+const tx=(c,s,x,y,col='#b9cbdd',al='left',w=400,z=13)=>{c.font=`${w} ${z}px "IBM Plex Sans",sans-serif`;c.textAlign=al;c.fillStyle=col;c.fillText(s,x,y)},hl=(c,x0,x1,y,col='#1d3a57')=>{c.strokeStyle=col;c.lineWidth=1;c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke()};
+const EM='Fill every box with a number above zero.';
+const inp=()=>{const a=$('an').value.split(/[\s,;]+/).filter(Boolean).map(Number),fr=num('fr'),ck=num('ck'),dt=num('dz');
+ if(!a.length||a.some((x,i)=>!Number.isFinite(x)||x<=0||x>=90||(i&&x<=a[i-1])))return{e:'Enter angles between 0° and 90°, each larger than the one before.'};if(a.length>20)return{e:'Use 20 angles or fewer.'};if(![fr,ck,dt].every(isFinite))return{e:EM};
+ const N=6*Math.round(ck*1e6/fr/6),W=Math.ceil(Math.log2(N+1)),E=a.map(x=>Math.round(x/360*N)),all=[...E,...E.map(x=>N/2-x).reverse()],D=Math.max(1,Math.ceil(dt*ck/1e3-1e-9));
+ if(N<200||W>31)return{e:'This clock and frequency do not fit. The clock must be much faster than the output.'};
+ const gap=[E[0],...all.slice(1).map((x,i)=>x-all[i])],mn=Math.min(...gap);if(mn<1)return{e:'Two angles fall on the same clock tick. Use a faster clock or move them apart.'};
+ return{a,fr,ck,dt,N,W,E,all,D,mn,s0:(a.length%2?-1:1)*($('sw').checked?-1:1)}};
+const code=d=>{const w=d.W,K=v=>`${w}'d${v}`,n=d.all.length;return`// Three-phase inverter gates from fixed switching angles
+// Angles (deg): ${d.a.map(x=>+x.toFixed(6)).join(', ')}${$('sw').checked?'  (gates swapped)':''}
+// Clock ${sg(d.ck,6)} MHz, output ${(d.ck*1e6/d.N).toFixed(4)} Hz, dead time ${sg(d.D/d.ck*1e3,5)} ns
+// Starting point from pratikkalkal.fyi. No warranty. Simulate it, then test at low voltage.
+module angle_pwm (
+  input  wire       clk,
+  input  wire       rst,   // synchronous, active high
+  input  wire       en,    // 0 turns every gate off
+  output wire [2:0] hi,    // upper switches: hi[0]=A, hi[1]=B, hi[2]=C
+  output wire [2:0] lo     // lower switches
+);
+  localparam [${w-1}:0] N    = ${K(d.N)};   // clock ticks in one cycle
+  localparam [${w-1}:0] HALF = ${K(d.N/2)};
+  localparam START = 1'b${d.s0>0?1:0};             // level just after 0 degrees
+
+  reg [${w-1}:0] pa, pb, pc;             // position of each phase in its cycle
+  always @(posedge clk)
+    if (rst) begin
+      pa <= 0;
+      pb <= ${K(d.N/3*2)};              // B runs 120 degrees behind A
+      pc <= ${K(d.N/3)};              // C runs 240 degrees behind A
+    end else begin
+      pa <= (pa == N-1) ? 0 : pa + 1'b1;
+      pb <= (pb == N-1) ? 0 : pb + 1'b1;
+      pc <= (pc == N-1) ? 0 : pc + 1'b1;
+    end
+
+  // The level flips at every angle, and the second half cycle is the inverse of the first.
+  function level(input [${w-1}:0] p);
+    reg [${w-1}:0] q;
+    begin
+      q = (p >= HALF) ? p - HALF : p;
+      level = START ^ (p >= HALF)
+${Array.from({length:Math.ceil(n/3)},(_,i)=>'            '+d.all.slice(3*i,3*i+3).map(e=>`^ (q >= ${K(e)})`).join(' ')).join('\n')};
+    end
+  endfunction
+
+  reg [2:0] d;
+  always @(posedge clk) d <= {level(pc), level(pb), level(pa)};
+
+  dead_time #(.TICKS(${d.D})) da (clk, rst, en, d[0], hi[0], lo[0]);
+  dead_time #(.TICKS(${d.D})) db (clk, rst, en, d[1], hi[1], lo[1]);
+  dead_time #(.TICKS(${d.D})) dc (clk, rst, en, d[2], hi[2], lo[2]);
+endmodule
+
+// Both switches of a leg stay off for TICKS clocks after every change.
+module dead_time #(parameter integer TICKS = 50) (
+  input  wire clk, rst, en, d,
+  output reg  hi, lo
+);
+  reg last;
+  reg [15:0] t;
+  always @(posedge clk)
+    if (rst || !en) begin
+      hi <= 1'b0; lo <= 1'b0; last <= d; t <= TICKS;
+    end else if (d != last) begin
+      hi <= 1'b0; lo <= 1'b0; last <= d; t <= TICKS - 1;
+    end else if (t != 0)
+      t <= t - 1'b1;
+    else begin
+      hi <= last; lo <= ~last;
+    end
+endmodule
+`};
+const bench=d=>`// Runs one full cycle and checks the pattern.
+\`timescale 1ns/1ps
+module tb;
+  reg clk = 0, rst = 1, en = 0;
+  wire [2:0] hi, lo;
+  integer rises = 0, k = 0, off = 0, least = 1000000, bad = 0;
+  angle_pwm dut (clk, rst, en, hi, lo);
+  always #${sg(500/d.ck,8).replace(/,/g,'')} clk = ~clk;
+  always @(posedge hi[0]) rises = rises + 1;
+  initial begin
+    repeat (4) @(posedge clk);
+    rst = 0; en = 1;
+    repeat (${d.N+d.D+8}) begin
+      @(negedge clk);
+      if (|(hi & lo)) bad = bad + 1;               // must never happen
+      if (!hi[0] && !lo[0]) off = off + 1;
+      else begin
+        if (off > 0 && k > ${d.D+8} && off < least) least = off;
+        off = 0;
+      end
+      k = k + 1;
+    end
+    $display("overlaps %0d, shortest gap %0d ticks, upper switch A turned on %0d times", bad, least, rises);
+    $finish;
+  end
+endmodule
+`;
+const G=plot('gr',250,(c,W,H)=>{const d=inp();if(d.e)return;const x0=70,x1=W-8,X=t=>x0+t/d.N*(x1-x0),ev=[...d.all,d.N/2,...d.all.map(x=>x+d.N/2)];['A','B','C'].forEach((n,k)=>{const base=58+k*70,Y=v=>base-(v>0?34:0);tx(c,'Phase '+n,0,base-12,'#f2f7fc','left',600);const sh=k*d.N/3,L=t=>{const p=((t-sh)%d.N+d.N)%d.N;let s=d.s0;for(const e of ev)if(p>=e)s=-s;return s},cut=[0,...ev.map(e=>(e+sh)%d.N),sh%d.N,d.N].sort((a,b)=>a-b);c.strokeStyle='#5fe3cb';c.lineWidth=2;c.beginPath();cut.slice(0,-1).forEach((u,i)=>{const v=L((u+cut[i+1])/2);i?c.lineTo(X(u),Y(v)):c.moveTo(X(u),Y(v));c.lineTo(X(cut[i+1]),Y(v))});c.stroke()});['0°','90°','180°','270°','360°'].forEach((t,k)=>tx(c,t,X(k/4*d.N),H-6,'#b9cbdd',k===4?'right':k?'center':'left',400,12))});
+let D=null;const go=()=>{const d=inp();set('er',d.e||'');D=d.e?null:d;['cp','dv','db'].forEach(i=>$(i).disabled=!!d.e);if(d.e){$('vc').textContent='';return}
+ set('t1',`<b>${d.N.toLocaleString('en-US')} ticks</b> in one cycle, so the output runs at ${(d.ck*1e6/d.N).toFixed(4)} Hz`);const er=Math.max(...d.a.map((x,i)=>Math.abs(d.E[i]/d.N*360-x)));set('t2',`Rounded by at most <b>${sg(er,2)}°</b>`);
+ set('t3',`<b>${d.D} ticks</b>, which is ${sg(d.D/d.ck*1e3,5)} ns`);const mu=d.mn/d.ck,sh=d.mn<=d.D*2;set('t4',`<b>${sg(mu,4)} µs</b>. ${d.mn<=d.D?'Shorter than the dead time, so this pulse disappears. Change the angles.':sh?'The dead time takes more than half of it.':'Long enough for this dead time.'}`,sh);$('vc').textContent=code(d);G()};
+const save=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$('dv').addEventListener('click',()=>D&&save('angle_pwm.v',code(D)));$('db').addEventListener('click',()=>D&&save('angle_pwm_tb.v',bench(D)));
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code(D));$('cp').textContent='Copied'}catch{$('cp').textContent='Copy was blocked by the browser'}setTimeout(()=>$('cp').textContent='Copy the code',2200)});
+const q=new URLSearchParams(location.hash.slice(1));if(q.get('a')){$('an').value=q.get('a').replace(/[^\d.,]/g,'').replace(/,/g,', ');$('sw').checked=q.get('g')==='1';if(+q.get('f')>0)$('fr').value=+q.get('f')}
+['an','fr','ck','dz','sw'].forEach(i=>$(i).addEventListener('input',go));go();
+}</script><script src="motion.js?v=10ebf502"></script><script data-goatcounter="https://pratikkalkal.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script></body></html>
