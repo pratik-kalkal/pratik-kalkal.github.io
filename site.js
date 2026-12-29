@@ -21,3 +21,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();const t=f.querySelector
 
 /* Visits to the whole site, from GoatCounter. Shown from 500 visits. */
 fetch('https://pratikkalkal.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():0).then(d=>{const n=d&&d.count?+d.count.replace(/[^0-9]/g,''):0;if(n>=500){document.getElementById('visn').textContent=n.toLocaleString('en-US');document.getElementById('vis').hidden=false}}).catch(()=>{});
+
+/* a nature quote for each day, at the end of every page */
+{const Q=[["Trees are the earth’s endless effort to speak to the listening heaven.", "Rabindranath Tagore", "Fireflies, 1928"], ["In every walk with Nature one receives far more than he seeks.", "John Muir", "Steep Trails, 1918"], ["When we try to pick out anything by itself, we find it hitched to everything else in the universe.", "John Muir", "My First Summer in the Sierra, 1911"], ["The creation of a thousand forests is in one acorn.", "Ralph Waldo Emerson", "History, 1841"], ["The Earth is my mother, and I am her child.", "Atharva Veda", "Hymn to the Earth, 12.1.12"]],n=new Date(),q=Q[Math.floor((n-n.getTimezoneOffset()*6e4)/864e5)%Q.length],a=document.getElementById('ntq');if(a){a.textContent=q[0];document.getElementById('ntc').textContent=q[1]+', '+q[2]}}
