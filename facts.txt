@@ -10,6 +10,11 @@ See my research See the hardware Read my journey
 2 patent applications
 3 control platforms: ZCU104, Nexys A7, C2000
 2026 Best Paper Award, IEEE IES ONCON
+What’s new
+December 2026 Best Paper Award at IEEE ONCON 2026 For a front-end design that keeps a megawatt truck charger within grid-current limits while switching rarely.
+December 2026 Two converter papers at IEEE PEDES 2026 Modulation and capacitor balancing for modular multilevel converters, with colleagues at IIT Ropar. The conference was at IIT Guwahati.
+December 2026 My calculators now have a DOI The full set is on Zenodo, free to use offline and to cite.
+November 2026 U.S. provisional patent application filed Selective harmonic elimination control, with the University of Michigan. I am a co-inventor.
 I’m Pratik, an engineer from a village in Haryana
 I studied at Maharshi Dayanand University and Kurukshetra University, earned my Ph.D. at IIT Ropar, worked at IIT Bombay, and now do research at the University of Michigan–Flint with Dr. S. Ali Arefifar and Dr. Shima Afshar.
 I like to do the whole job: derive the method, lay out the board, write the control code, and stay at the bench until it works.
@@ -194,11 +199,11 @@ Every board on this bench is mine
 Apart from the instruments, power supplies and controller boards, I designed the electronics here, soldered them and made them work.
 Silicon carbide inverter
 I designed the power board, the gate-drive stage and the sensing, then brought it up step by step from low voltage.
-Design rating 5 kW at 200 V, 20 kHz Devices SiC MOSFETs, 1200 V, 36 A DC bus Tested to 300 V Gate drive Isolated TI drivers Control TI C2000 F28379D, or FPGA
+Devices Silicon carbide MOSFETs Gate drive Isolated TI drivers Sensing Isolated voltage and current sensors Control TI C2000 F28379D, or FPGA For ratings and test results, write to me .
 The boards
 Schematic, layout, assembly, calibration and fault finding. Select a board to see it larger.
 Three-phase inverter from above Six power devices in three legs, each leg with its own gate driver
-The same board at an angle Test points are placed along both edges for the probes Voltage sensor Isolated LEM LV 25-P, with selectable 50, 100 and 200 V ranges Two-phase current sensor LEM LA 55-P with filtering and level shifting for the controller One-phase current sensor One channel, with its output ready for the controller ADC board Turns sensor voltages into numbers for the FPGA DAC board Shows internal FPGA and DSP signals on an oscilloscope On the bench Current sensor running from its auxiliary supply
+The same board at an angle Test points are placed along both edges for the probes Voltage sensor Isolated LEM LV 25-P, with selectable ranges Two-phase current sensor LEM LA 55-P with filtering and level shifting for the controller One-phase current sensor One channel, with its output ready for the controller ADC board Turns sensor voltages into numbers for the FPGA DAC board Shows internal FPGA and DSP signals on an oscilloscope On the bench Current sensor running from its auxiliary supply
 Back from fabrication Sensor and interface boards, ready for assembly
 Prototypes behind the journal papers
 Built in the EDGE Lab at IIT Ropar to test each method on a real inverter.
@@ -625,10 +630,10 @@ Conference, 2026: Grid-Current-Constrained Selective Harmonic Mitigation Front E
 Conference, 2026: Power Quality of AC–DC Front Ends for 800-V DC AI Data Centers Under Dynamic Training Loads. P. Kalkal, S. Afshar, S. A. Arefifar. IEEE ONCON 2026, proceedings pending
 Conference, 2026: Coordinated Reactor and Switching-Angle Design for Grid-Connected Fixed-Angle Selective Harmonic Mitigation. P. Kalkal, S. Afshar, S. A. Arefifar. IEEE ONCON 2026, proceedings pending
 Conference, 2026: A Comparison of Carrier-Based and Programmed Pulsewidth Modulation Techniques. P. Kalkal, A. V. Ravi Teja. IEEE ONCON 2026, proceedings pending
-Conference, 2026: Supercapacitor Energy-Buffer DC–DC Converter for AI Racks on 800-V DC Distribution. . IEEE ONCON 2026, proceedings pending
-Conference, 2026: Dynamic Performance of Phase-Controlled Fixed-Angle SHM for Grid-Connected Two-Level Inverters. . ICEET 2026, proceedings pending
-Conference, 2026: Comparative Analysis of Nearest Level Control for MMCs Under Low Modulation Index with SHE-PWM and SHM-PWM Techniques. . IEEE PEDES 2026, proceedings pending
-Conference, 2026: Capacitor Voltage Balancing in Asymmetrical MMC with Nearest Level Control. . IEEE PEDES 2026, proceedings pending
+Conference, 2026: Supercapacitor Energy-Buffer DC–DC Converter for AI Racks on 800-V DC Distribution. P. Kalkal, S. Afshar, S. A. Arefifar. IEEE ONCON 2026, proceedings pending
+Conference, 2026: Dynamic Performance of Phase-Controlled Fixed-Angle SHM for Grid-Connected Two-Level Inverters. S. A. Arefifar, P. Kalkal, S. Afshar. ICEET 2026, proceedings pending
+Conference, 2026: Comparative Analysis of Nearest Level Control for MMCs Under Low Modulation Index with SHE-PWM and SHM-PWM Techniques. S. Mukherjee, P. Kalkal, A. V. Ravi Teja. IEEE PEDES 2026, proceedings pending
+Conference, 2026: Capacitor Voltage Balancing in Asymmetrical MMC with Nearest Level Control. S. Kethavath, S. Mukherjee, P. Kalkal, A. V. Ravi Teja. IEEE PEDES 2026, proceedings pending
 Conference, 2026: Harmonic Controllability and Feasibility Limits Using Two Switching Angles. P. Kalkal, S. A. Arefifar. IEEE SEFET 2026. https://doi.org/10.1109/SEFET69291.2026.11687400
 Conference, 2026: Design and Analysis of a General SHM Technique for a 5-Level CHB MLI with Practical DC Sources. A. Dhiman, P. Kalkal, A. V. Ravi Teja. IEEE SEFET 2026. https://doi.org/10.1109/SEFET69291.2026.11687377
 Conference, 2025: Graphical Analysis for Finding Multiple Solution Points of Selective Harmonic Elimination in a Two-Level Inverter. S. Mukherjee, P. Kalkal, A. V. Ravi Teja. IEEE PESGRE 2025. https://doi.org/10.1109/PESGRE65581.2025.11521485

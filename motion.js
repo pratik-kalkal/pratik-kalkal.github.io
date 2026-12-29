@@ -117,7 +117,7 @@ const live=(id,fn,t=0)=>{const cv=$(id);if(!cv)return;const pn=cv.closest('.pane
 const M='#ffcb05',T='#5fe3cb',C='#ff9d8a',D='#5d7c9b',B='#b9cbdd';
 
 /* sensor chain: one signal, step by step */
-{const li=[...document.querySelectorAll('.chain li')],cap=['A current in the conductor, positive and negative','Scaled down to a small voltage','Shifted up, so it never goes below zero','Switching noise removed','Same shape, with the strength to drive the ADC','Sampled into numbers the code can use'],st=[[2.5,0,1,0],[1.2,0,1,0],[1.2,1.65,1,0],[1.2,1.65,0,0],[1.2,1.65,0,0],[1.2,1.65,0,1]];let was=-1;
+{const li=[...document.querySelectorAll('.chain li')],cap=['The current in the conductor','Scaled down to a small voltage','Shifted up, so it never goes below zero','Switching noise removed','Same shape, with the strength to drive the ADC','Sampled into numbers the code can use'],st=[[2.5,0,1,0],[1.2,0,1,0],[1.2,1.65,1,0],[1.2,1.65,0,0],[1.2,1.65,0,0],[1.2,1.65,0,1]];let was=-1;
 live('sg',(c,W,H,t)=>{const u=(t/2.4)%6,i=Math.floor(u),q=ez((u-i)/.3),a=st[(i+5)%6],b=st[i],m=i?a.map((v,k)=>v+(b[k]-v)*q):b,y=v=>H*.6-v*H*.115*1.0,L0=46;
  if(i!==was){was=i;li.forEach((l,k)=>l.classList.toggle('on',k===i))}
  F(c,12);c.textAlign='right';c.fillStyle=B;c.strokeStyle='#1d3a57';c.lineWidth=1;for(const v of i<1?[0]:[0,1.65,3.3]){c.beginPath();c.moveTo(L0,y(v));c.lineTo(W,y(v));c.stroke();c.fillText(i<1?'0 A':v?v+' V':'0 V',L0-8,y(v)+4)}
