@@ -1,0 +1,25 @@
+/* "Ask about my work": sends the question to my Google script, which asks Google Gemini. Nothing is loaded or sent before a visitor asks. */
+{
+const API=document.currentScript.dataset.api,tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{return ''}})();
+/* Google does not allow the free Gemini tier for visitors in the EU, EEA, UK and Switzerland, so the box stays hidden there */
+const EU=/^(Europe\/(?!Istanbul|Moscow|Kiev|Kyiv|Minsk|Belgrade|Sarajevo|Skopje|Podgorica|Tirane|Chisinau|Kaliningrad|Samara|Volgograd|Saratov|Astrakhan|Ulyanovsk|Kirov|Simferopol)|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Arctic\/|America\/(Guadeloupe|Martinique|Cayenne|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte)|GB|Eire|Iceland|Poland|Portugal|WET|CET|MET|EET)/;
+if(API&&!EU.test(tz)){
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},PAGES=new Set('index research converters hardware control publications calculators powerwave awards videos journey contact downloads note-she note-pwm note-dead-time note-thd-tdd calc-she calc-compare calc-multilevel calc-wave calc-thd calc-ahf calc-verilog calc-gains calc-sensor calc-dcdc calc-loss calc-gate calc-magnetics calc-dclink calc-mmc'.split(' ').map(x=>x+'.html'));
+const open=el('button','ask-open','Ask about my work'),box=el('section','ask');open.type='button';open.setAttribute('aria-expanded','false');open.setAttribute('aria-controls','ask');box.id='ask';box.hidden=true;box.setAttribute('aria-label','Ask about my work');
+box.innerHTML='<div class="ask-h"><h2>Ask about my work</h2><button type="button">Close</button></div><div class="ask-l" role="log" aria-live="polite" tabindex="0"></div><form><label for="askq">Your question</label><div><input id="askq" maxlength="400" autocomplete="off" enterkeyhint="send"><button class="btn main" type="submit">Ask</button></div></form><p class="ask-n">Google Gemini writes these answers from the text of this website. They can be wrong. Google may use what you type to improve its products, so leave out personal or confidential details. <a href="contact.html">Write to me</a> for anything important.</p>';
+document.body.append(open,box);
+const log=box.querySelector('.ask-l'),q=box.querySelector('input'),f=box.querySelector('form'),send=f.querySelector('button');
+let chat=[],busy=false,id='';try{id=sessionStorage.askid||(sessionStorage.askid=Math.random().toString(36).slice(2)+Date.now().toString(36));chat=JSON.parse(sessionStorage.ask||'[]')}catch{}
+const keep=()=>{try{sessionStorage.ask=JSON.stringify(chat.slice(-12))}catch{}};
+/* plain text only; page addresses and my own links become links */
+const say=(role,text)=>{const p=el('p',role==='user'?'ask-u':'ask-a');text.split(/(https:\/\/doi\.org\/[^\s),;]+|\/[a-z-]+\.html(?:#[a-z]+)?|pratikkalkal@ieee\.org)/).forEach(s=>{const pg=s.replace(/^\//,''),mail=s==='pratikkalkal@ieee.org',doi=s.startsWith('https://doi.org/');if(role!=='user'&&(mail||doi||(s[0]==='/'&&PAGES.has(pg.split('#')[0])))){const end=doi?(s.match(/\.+$/)||[''])[0]:'',u=s.slice(0,s.length-end.length),a=el('a','',mail||doi?u:'pratikkalkal.fyi'+u);a.href=mail?'mailto:'+u:doi?u:pg;p.append(a,end)}else p.append(s)});log.append(p);log.scrollTop=log.scrollHeight;return p};
+const ideas=el('div','ask-i');['What does Pratik work on?','What is the negative modulation index?','Which boards did he design?'].forEach(t=>{const b=el('button','btn',t);b.type='button';b.onclick=()=>ask(t);ideas.append(b)});
+const start=()=>{if(log.childNodes.length)return;say('model','I am an AI assistant for this website. Ask me about Pratik’s research, papers, hardware or background.');chat.length?chat.forEach(m=>say(m.role,m.text)):log.append(ideas)};
+const ask=async t=>{t=t.trim();if(!t||busy)return;busy=true;send.disabled=true;ideas.remove();q.value='';say('user',t);const w=say('model','Looking it up…');w.classList.add('ask-w');window.track?.('ask','Asked the chat box');
+let j={};const c=new AbortController(),k=setTimeout(()=>c.abort(),30000);
+try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id,chat:[...chat.slice(-6),{role:'user',text:t}]}),signal:c.signal});j=await r.json()}catch{}clearTimeout(k);w.remove();
+if(j.ok&&j.text){chat.push({role:'user',text:t},{role:'model',text:j.text});keep();say('model',j.text)}else{say('model',j.why==='limit'?'There were too many questions just now. Please try again later, or write to me at /contact.html.':'The answer did not come. Your question is still in the box. Try again, or write to me at /contact.html.');if(j.why!=='limit')q.value=t}
+busy=false;send.disabled=false;if(!matchMedia('(pointer:coarse)').matches)q.focus()};
+const show=o=>{box.hidden=!o;open.hidden=o;open.setAttribute('aria-expanded',o);if(o){start();log.scrollTop=log.scrollHeight;q.focus()}else open.focus()};
+open.onclick=()=>show(true);box.querySelector('.ask-h button').onclick=()=>show(false);box.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});f.onsubmit=e=>{e.preventDefault();ask(q.value)};
+}}
