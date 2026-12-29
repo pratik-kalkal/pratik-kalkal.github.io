@@ -1,3 +1,22 @@
+/* color themes: the choice stays in this browser */
+{
+const H=document.documentElement,N=[["","Blue and maize","#00274c","#ffcb05"],["green","Circuit green","#0b3b2a","#f5b82e"],["copper","Copper","#4d1821","#f0a259"],["violet","Violet","#35205f","#ffc94d"],["night","Night","#15181d","#5fe3cb"]],HUE={green:[155,.8],copper:[352,.75],violet:[259,.9],night:[215,.25]},D={'#ffcb05':'sig','#5fe3cb':'dtrace','#ff9d8a':'err','#ff8a73':'err','#00274c':'on','#00162c':'d1'},L={'#00274c':'ink','#46586a':'soft','#0a6a7a':'trace','#ffcb05':'sig','#c6d3df':'line','#d3dde7':'line','#b9cad9':'edge','#9db2c6':'edge','#c2410c':'bad','#a33a0c':'bad'};
+/* canvas drawings: known colors come from the theme, the blue-grays around them turn to its hue */
+let memo={},cs;const place=new WeakMap(),dark=c=>{let d=place.get(c);if(d===undefined){d=!c.isConnected||!!c.closest('.dark,.ph,.panel,footer,dialog');if(c.isConnected)place.set(c,d)}return d};
+const turn=(x,t)=>{const[r,g,b]=[1,3,5].map(i=>parseInt(x.substr(i,2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d||mx!==b||x==='#2f6f9f'||x==='#0f4a86')return x;const s=d/(1-Math.abs(2*l-1)),h=60*(4+(r-g)/d);if(h<190||h>230||(s>.55&&l>.42))return x;const[u,k]=HUE[t];return `hsl(${u} ${s*k*100}% ${l*100}%)`};
+const map=(v,cv)=>{const t=H.dataset.th;if(!t||typeof v!=='string')return v;const k=dark(cv),id=(k?'d':'l')+v;if(id in memo)return memo[id];let x=v.toLowerCase(),a=1,o=v,m=x.match(/^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/);if(m){x='#'+m.slice(1,4).map(q=>(+q).toString(16).padStart(2,'0')).join('');a=+m[4]}if(/^#[0-9a-f]{6}$/.test(x)){const n=(k?D:L)[x];cs=cs||getComputedStyle(H);o=n?cs.getPropertyValue('--'+n).trim():k?turn(x,t):x;if(a<1)o=o===x?v:`color-mix(in srgb,${o} ${a*100}%,transparent)`}return memo[id]=o};
+for(const p of['fillStyle','strokeStyle']){const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,p);Object.defineProperty(CanvasRenderingContext2D.prototype,p,{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,map(v,this.canvas))}})}
+const bar=()=>{document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(H).getPropertyValue('--bg').trim())};
+const set=t=>{if(t)H.dataset.th=t;else delete H.dataset.th;memo={};cs=0;bar();H.classList.add('rz');setTimeout(()=>H.classList.remove('rz'),90)};
+const b=document.getElementById('thm');if(b){
+const m=document.createElement('div');m.className='thb';m.id='thb';m.hidden=true;m.setAttribute('role','radiogroup');m.setAttribute('aria-labelledby','thl');
+m.innerHTML='<p id="thl">Color theme</p>'+N.map(([k,n,p,q])=>`<label><i style="--p:${p};--q:${q}"></i>${n}<input type="radio" name="th" value="${k}"></label>`).join('');b.parentNode.append(m);
+const show=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){const r=m.querySelector(`[value="${H.dataset.th||''}"]`)||m.querySelector('input');r.checked=true;r.focus({preventScroll:true})}};
+b.addEventListener('click',()=>show(m.hidden));document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))show(false)});m.addEventListener('keydown',e=>{if(e.key==='Escape'){show(false);b.focus()}});
+m.addEventListener('change',e=>{const t=e.target.value;set(t);try{t?localStorage.setItem('th',t):localStorage.removeItem('th')}catch{}window.track?.('theme-'+(t||'blue'),'Chose a color theme')})}
+if(H.dataset.th)bar();
+addEventListener('pageshow',e=>{if(e.persisted)try{const t=localStorage.getItem('th')||'';if(t!==(H.dataset.th||''))set(t)}catch{}});
+}
 {
 const $=i=>document.getElementById(i);
 $('menu').addEventListener('click',()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open')));
