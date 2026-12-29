@@ -1,0 +1,642 @@
+FACTS ABOUT PRATIK KALKAL, FROM HIS WEBSITE
+Name: Dr. Pratik Kalkal, Ph.D. Email: pratikkalkal@ieee.org. Resume: on request at /contact.html.
+
+## Page / (Pratik Kalkal)
+I design and build power converters, from equation to working board
+Pratik Kalkal, Ph.D. Postdoctoral Research Fellow, University of Michigan–Flint
+Inverters, multilevel converters, DC-DC converters, active front ends and active filters. My research covers solar, storage, charging and the grid, and I write the control code myself.
+See my research See the hardware Read my journey
+27 journal and conference papers
+2 patent applications
+3 control platforms: ZCU104, Nexys A7, C2000
+2026 Best Paper Award, IEEE IES ONCON
+I’m Pratik, an engineer from a village in Haryana
+I studied at Maharshi Dayanand University and Kurukshetra University, earned my Ph.D. at IIT Ropar, worked at IIT Bombay, and now do research at the University of Michigan–Flint with Dr. S. Ali Arefifar and Dr. Shima Afshar.
+I like to do the whole job: derive the method, lay out the board, write the control code, and stay at the bench until it works.
+How I got here
+Research highlights
+17th harmonic, 45% to 2% The negative modulation index A second family of solutions with the same number of switchings. This result is for five switching angles at an index of 1 No first guess needed Sliding-mode harmonic control A method from control theory that solves the switching equations for any number of angles Two angles, up to seven harmonics Graphical methods Higher-order harmonics held within 5% by a two-level inverter, with every solution read from one graph Opposite current, cleaner grid Shunt active harmonic filter An inverter in parallel with the load supplies the harmonics, so the grid delivers close to a sine wave
+What I make
+Hardware Inverter, sensor and interface boards that I designed, assembled and debugged Converters DC to AC, DC to DC and AC to DC, multilevel inverters and shunt active filters FPGA and DSP ZCU104, Nexys A7 and TI C2000, with control code written by hand Publications 27 papers and two patent applications
+What I work with
+The methods, tools and instruments I use to take a converter from equations to a tested board.
+Control
+PI and proportional-resonant (PR) current control
+Phase-locked loop (PLL) grid synchronization
+dq (synchronous-frame) control
+Hysteresis control
+First- and second-order sliding-mode control
+Harmonic compensation for shunt active filters
+PWM and modulation
+Sine PWM (SPWM) and space-vector PWM (SVPWM)
+Selective harmonic elimination (SHE)
+Selective harmonic mitigation (SHM)
+Nearest-level control for multilevel converters
+FPGA and DSP
+Verilog on Xilinx FPGAs, with Vivado
+TI C2000 F28379D, with Code Composer Studio
+PWM with dead time, ADC and DAC interfaces
+Fixed-point design and AXI interfaces
+Simulation and software
+MATLAB and Simulink, with Simscape Electrical
+PLECS, LTspice and PSCAD
+HOMER and RETScreen for microgrids
+Python
+Power hardware
+SiC inverters and isolated gate drivers
+PCB design in KiCad, Altium, EAGLE and Fusion 360
+Voltage and current sensing, signal conditioning
+Assembly, soldering, bring-up and fault finding
+Ferrite inductor and filter design
+Test bench
+Oscilloscopes with power and harmonic analysis
+Power quality analyzers and LCR meters
+High-voltage and current probes
+Electronic loads, DC supplies and isolation transformers
+Try my calculators See the FPGA and DSP work
+One idea you can try
+Every inverter creates unwanted harmonics. They heat transformers, disturb equipment and waste energy. Switching faster helps, but each switching event costs energy.
+I look for the exact moments to switch so that the harmful harmonics cancel, even at low switching frequency. The field is called selective harmonic elimination and mitigation, or SHE and SHM. Try it here.
+Choose when to switch, and the 5th and 7th harmonics disappear
+Output of a three-phase inverter with three switching angles. Move the slider: they stay at zero, and what remains is at higher frequency, where a small filter can remove it.
+5th harmonic
+7th harmonic
+First one left
+Recognition
+Best Paper Award IEEE IES ONCON 2026 GRID-INDIA Power System Award Doctoral category, 2025–26 Outstanding Ph.D. Thesis Third prize, IEEE IES ONCON 2025 IEEE IES SYPA IECON 2022, Brussels
+## Page /research.html (Research)
+From switching theory to working converters
+I study how converters switch, how they are controlled, and how they behave on the grid. This is where each topic belongs in a power system.
+Harmonic control Choosing the exact moments to switch: elimination, mitigation, graphical methods and the negative index Real-time control PI, PR, dq and sliding-mode control in Verilog and on TI processors Grid front ends Low-switching rectifiers for megawatt truck chargers and AI data centers Active filtering Shunt filters that supply the harmonics, so the grid does not have to Multilevel converters Five-level, seven-level and modular converters, with capacitor balancing Storage and charging Two-way DC to DC converters for supercapacitors and vehicles Microgrids Solar and biogas supply for villages, with scheduling and smart meters SiC hardware Inverters, gate drives and sensor boards that I design, build and test
+Harmonic control, in detail
+Every converter leaves harmonics behind. The usual cure is to switch faster, which wastes energy as heat. This part of my work finds the few exact moments to switch, so the harmful harmonics cancel.
+The negative modulation index
+Take an inverter with two switching angles per quarter cycle that must set its voltage and remove the 5th harmonic. With the usual positive index there are two solutions up to an index of about 1, but only one above it.
+I solved the same equations for a negative index. That gives a second solution where one was missing. It turns the voltage upside down, so I swap the gate signals of the top and bottom switches, and the original phase returns.
+45% to 2%
+The 17th harmonic at an index of 1 with five switching angles, positive and then negative. Total distortion is lower too.
+IEEE Transactions on Industrial Electronics, 2025
+Every solution on one graph
+A solution is where the voltage line crosses the red curve, on which the 5th harmonic is zero.
+Upside down, then in phase again
+Five angles at an index of 1. The white line is the fundamental. Calculated here; the paper reports 45% and 2%.
+Measured Positive index on the left, negative on the right.
+More methods
+The methods from my Ph.D. were developed with Dr. A. V. Ravi Teja at IIT Ropar, and those for multilevel inverters also with Sayantika Mukherjee. The work at Michigan is with Dr. S. Ali Arefifar and Dr. Shima Afshar.
+2024 A new way to solve the switching equations
+The angles that remove harmonics come from nonlinear equations, and most solvers need a good first guess. I was the first to use second-order sliding modes, a method from control theory, to solve them. It needs no first guess and works for any number of switching angles.
+IEEE JESTPE, 2024
+Start anywhere, reach a solution
+A two-angle version of the method, run from twelve starting points at an index of 0.8.
+Measured No harmonics below the 17th, at indices of 1 and 1.17.
+2024 – 2026 Seeing every solution on one graph
+Our graphical methods draw each harmonic limit as a band and read the solutions where the bands overlap. With only two switching angles, a two-level inverter can hold four low-order or seven higher-order harmonics within 5%. The same idea works for a seven-level inverter .
+IEEE JESTPE, 2024 IEEE Transactions on Industrial Electronics, 2026
+One limit at a time
+Every pair of angles, tested against each harmonic in turn. The view then moves closer.
+Measured Seven harmonics below 5% with two switching angles.
+2026 Low-switching front ends for the grid
+At Michigan we design the switching angles and the grid reactor together, so that a truck charger meets current limits while switching rarely. The paper won the Best Paper Award at IEEE ONCON 2026.
+Same reactor, better angles
+An example with a 35% reactor and seven angles, to show the idea. It is not the design in the paper.
+The same inverter, two strategies
+Five switching angles. Percent of the fundamental, by harmonic. The dashed line is the 5% limit of IEEE 519-2022.
+Four harmonics are removed, but the 17th, 19th and 25th are above the 5% limit.
+Simulated values from IEEE TIE, 2025 , at modulation indices of 1.17 and 1.225.
+Eliminate, or mitigate?
+Elimination forces a few harmonics to exactly zero. Mitigation allows each one a small amount and uses that freedom to control more of them. I extended the sliding-mode method to do this: with five angles it keeps eight low-order harmonics within IEEE 519 limits, four more than elimination.
+In this example the first harmonic above the limit moves from the 17th to the 29th, so a smaller filter can remove it. The number of switchings stays the same.
+Try your own numbers
+From one point to a whole range
+Two angles at an index of 1.1. A small allowance on the 5th harmonic opens a range, and the marker moves to its lowest distortion.
+Measured All harmonics up to the 25th below 5%.
+## Page /converters.html (Converters)
+Converters from DC to AC and back
+Inverters, multilevel converters, DC-DC converters, rectifiers and active filters. See how each one works and try the demonstrations.
+DC to AC Two-level, multilevel and modular multilevel inverters DC to DC Bidirectional converters for storage, racks and vehicles AC to DC Grid front ends for truck chargers and data centers Shunt active filter Cleans the current that other loads distort
+DC to AC: the two‑level inverter
+Six switches turn a battery or solar panel into three-phase power. I build these inverters with silicon carbide devices, with my own gate-drive and sensor boards.
+Most of my methods start here, because every other inverter grows out of this one.
+Six switches, three legs
+Each leg connects its output to the positive or the negative side, never both.
+My papers on this
+The Negative Modulation Index: A Key for Augmenting Solutions in Selective Harmonic Elimination and Mitigation Strategies IEEE Transactions on Industrial Electronics, 2025
+A Novel Selective Harmonic Mitigation PWM Technique With THD Minimization Using Second-Order Sliding Modes IEEE Transactions on Industrial Electronics, 2025
+A Novel Graphical Technique for Multiple Harmonic Mitigation in a Two-Level Inverter With Only Two Switching Angles IEEE JESTPE, 2024
+Selective Harmonic Elimination PWM Technique Based on Higher Order Sliding Modes: Generalized Formulation IEEE JESTPE, 2024
+Selective Harmonic Control in Two-Level Inverters with Three Switching Angles Using a Graphical 3D to 2D Approach IEEE IECON 2024
+Graphical Analysis for Finding Multiple Solution Points of Selective Harmonic Elimination in a Two-Level Inverter IEEE PESGRE 2025
+Multilevel inverters
+More voltage steps give a waveform closer to a sine wave, so each device can switch less often. My published work covers three-level, five-level cascaded H-bridge and higher-level inverters, using graphical methods that find several switching solutions at once.
+Add levels and watch the distortion fall.
+Output of a multilevel inverter
+Levels
+Voltage steps
+Voltage THD
+Enhanced Modulation Index Range for Mitigation of 5th and 7th Harmonics in a Five-Level Three-Phase Inverter IEEE IECON 2024
+Design and Analysis of a General SHM Technique for a 5-Level CHB MLI with Practical DC Sources IEEE SEFET 2026
+Selective Harmonic Self-Elimination with Curve Fitting Method for a Five-Level Single-Phase Inverter with Fixed DC Voltage IEEE PESGRE 2025
+Seven levels from three cells
+Each H-bridge adds one step. The angles are for an index of 1.18.
+Seven levels, on the bench
+This inverter switches each device only once per cycle, and still holds every harmonic up to the 50th within 5%, over more than 45% of the modulation range. I developed this inverter at IIT Ropar. The paper is with Sayantika Mukherjee and Dr. A. V. Ravi Teja.
+Measured Line voltage and current at an index of 1.18. © 2026 IEEE See the prototype
+My paper on this
+Novel Graphical Method for Uncovering Multiple Harmonic Mitigation Solutions at Ultra-Low Switching in Multilevel Inverters IEEE Transactions on Industrial Electronics, 2026
+One leg of a modular multilevel converter
+Move through a cycle to see which submodules are inserted.
+Upper arm
+Lower arm
+Modular multilevel converters
+An MMC builds high voltage from many small, identical submodules. The hard part is keeping every capacitor balanced while switching as little as possible.
+I began this work at IIT Bombay with the architecture for a high-voltage grid connection. Two papers on MMC modulation and capacitor balancing were accepted at IEEE PEDES 2026, and MMC development continues now.
+Comparative Analysis of Nearest Level Control for MMCs Under Low Modulation Index with SHE-PWM and SHM-PWM Techniques IEEE PEDES 2026, proceedings pending
+Capacitor Voltage Balancing in Asymmetrical MMC with Nearest Level Control IEEE PEDES 2026, proceedings pending
+DC to DC: power in both directions
+A battery or supercapacitor must take power and give it back. One bridge leg and an inductor do both: the average inductor current changes sign, and the power turns around.
+I use this converter in two studies: a supercapacitor buffer for AI racks on an 800 V DC bus, presented at IEEE ONCON 2026, and a 100 kW bidirectional vehicle charger at IIT Bombay.
+Bidirectional DC to DC converter
+Slide from charging to discharging. Example values: 800 V bus, 400 V storage, 200 µH, 50 kHz.
+Direction
+Average current
+Current ripple
+Supercapacitor Energy-Buffer DC–DC Converter for AI Racks on 800-V DC Distribution IEEE ONCON 2026, proceedings pending
+AC to DC: front ends for new loads
+Large DC loads take their power from the AC grid, and the front end decides how clean that current is. These are design and simulation studies.
+Megawatt truck charging
+A front end that meets grid-current limits while switching rarely. Best Paper Award, IEEE ONCON 2026.
+AI data centers on 800 V DC
+Power quality of five front-end options under fast-changing training loads.
+Solar and biogas for a village
+A plan for continuous supply without a battery. It sizes the solar and biogas plants, schedules them, and puts a smart meter in every home.
+Solar by day, biogas for the rest
+An example day, not measured data.
+Grid-Current-Constrained Selective Harmonic Mitigation Front End for Megawatt Truck Chargers IEEE ONCON 2026, Best Paper Award, proceedings pending
+Coordinated Reactor and Switching-Angle Design for Grid-Connected Fixed-Angle Selective Harmonic Mitigation IEEE ONCON 2026, proceedings pending
+Power Quality of AC–DC Front Ends for 800-V DC AI Data Centers Under Dynamic Training Loads IEEE ONCON 2026, proceedings pending
+A Sustainable Business Framework Using Solar and Bio-Energy to Instate Incessant Power in Rural India: Optimal Scheduling, Smart Metering, and Economic Viability IEEE Access, 2022
+Islanded Mode Microgrid Using Stirling Based Biogas Generator and Solar PV Systems IEEE IECON 2021
+Shunt active harmonic filter
+Rectifiers, chargers and drives draw a distorted current. A shunt active filter sits in parallel with the load and supplies the harmonics itself, so the grid only has to deliver a sine wave.
+Unlike a passive filter, it follows the load. When the harmonics change, the injected current changes with them.
+I work on the inverter, the sensing and the current control. Results will be added here after publication.
+Add the opposite, and the harmonics cancel
+An ideal three-phase rectifier load, to show the principle.
+Measure
+Sensors read the load current and the grid voltage. A phase-locked loop finds the grid angle.
+Separate
+In the dq frame the fundamental becomes a constant, so a simple filter splits it from the harmonics.
+Inject
+The inverter follows the harmonic reference with PI or proportional-resonant control, 180° out of phase.
+Active Harmonic Filters: Evolution from Classical to Advanced Engineering Practices – A Comprehensive Review Electric Power Systems Research, vol. 265, art. 114218, online 2026
+## Page /hardware.html (Hardware)
+Every board on this bench is mine
+Apart from the instruments, power supplies and controller boards, I designed the electronics here, soldered them and made them work.
+Silicon carbide inverter
+I designed the power board, the gate-drive stage and the sensing, then brought it up step by step from low voltage.
+Design rating 5 kW at 200 V, 20 kHz Devices SiC MOSFETs, 1200 V, 36 A DC bus Tested to 300 V Gate drive Isolated TI drivers Control TI C2000 F28379D, or FPGA
+The boards
+Schematic, layout, assembly, calibration and fault finding. Select a board to see it larger.
+Three-phase inverter from above Six power devices in three legs, each leg with its own gate driver
+The same board at an angle Test points are placed along both edges for the probes Voltage sensor Isolated LEM LV 25-P, with selectable 50, 100 and 200 V ranges Two-phase current sensor LEM LA 55-P with filtering and level shifting for the controller One-phase current sensor One channel, with its output ready for the controller ADC board Turns sensor voltages into numbers for the FPGA DAC board Shows internal FPGA and DSP signals on an oscilloscope On the bench Current sensor running from its auxiliary supply
+Back from fabrication Sensor and interface boards, ready for assembly
+Prototypes behind the journal papers
+Built in the EDGE Lab at IIT Ropar to test each method on a real inverter.
+Two-level inverter Elimination and mitigation papers.
+From a live conductor to a number in the code
+Control is only as good as its measurement. This is the path that each voltage and current takes. Work out the scaling for your own sensor .
+Sensor LEM, isolated from the power side
+Scaling Burden resistor and gain
+Offset Moved to 1.65 V
+Filter Removes switching noise
+Buffer Drives the converter input
+ADC Read by the DSP or FPGA
+AC voltage channel Processed by the DSP and rebuilt on the scope What happens to the number next
+The controller samples it, works out the next switching instant and drives the gates. How the ADC, the DAC and the gate signals work is on the FPGA and DSP page.
+Magnetics and filters
+I also size and wind the inductors. To speed this up I wrote a design tool for ferrite ETD cores. It checks flux density, current density and whether the winding fits, then looks for fewer turns and lower cost.
+Example design 3 mH, 2 A RMS, 4 A peak Core material N87 ferrite Flux density limit 0.2 T Core sizes covered ETD29 to ETD59
+Current makes flux, and the gap stores the energy
+Cut through an ETD core with 4 A peak current. Dots come towards you, crosses go away.
+Current
+What the drawing shows
+Dots and crosses
+They are the same wire, cut in two places. Current comes out of the page on one side and goes in on the other.
+Moving dashed lines
+This is the magnetic flux. It follows the current: more current, more flux. When the current reverses, the flux reverses too.
+B = L · I / (N · A e )
+The dark slot in the middle
+This is the air gap. Ferrite holds very little energy, so nearly all of it sits in the gap. The gap also keeps the ferrite away from saturation.
+E = ½ · L · I²
+The brightest moment
+That is the peak current, and it decides the design. If the flux passes the limit there, the core saturates and the inductance collapses.
+N ≥ L · I peak / (B max · A e )
+Why one inductor is not always enough
+An inverter output is a train of pulses. The grid needs a smooth current. An inductor resists fast changes, so it removes much of the ripple.
+Adding a capacitor and a second inductor makes an LCL filter. The capacitor gives the ripple an easy path back, so far less of it reaches the grid with the same total inductance.
+There is a price: the three parts can resonate. The resonance must sit well above the grid frequency and below half the switching frequency, and it needs damping.
+Try it with your numbers
+From pulses to a smooth current
+Same total inductance in both. The switching is slowed down so that you can see it.
+## Page /control.html (FPGA and DSP)
+Control that keeps up with the converter
+Hand-written Verilog on Xilinx FPGAs, and control code on TI C2000 processors.
+A Zynq UltraScale+ chip, the family used on the ZCU104.
+An FPGA does not run a program. My Verilog becomes digital circuits on the chip, and all of them work at the same time. PWM, dead time and ADC reading never wait for each other.
+With a 100 MHz clock, every gate edge can be placed in steps of 10 ns, and the delay is the same in every cycle.
+I use it for precise switching patterns, many switches at once, and angles that change while the inverter runs.
+The TI LaunchPad with the F28379D, seen from below.
+A DSP is a processor made for control. It works through the code step by step, but very quickly. The F28379D has two 200 MHz cores, with extra hardware for decimals, sines and cosines.
+The ADC, PWM and DAC are on the same chip. Changing the code takes much less time than rebuilding an FPGA design, so a new gain or a new idea is quick to try.
+I use it for closed-loop current control: the phase-locked loop, the PR and PI controllers, and the shunt active harmonic filter.
+One by one, or all together
+Both chips do the same four jobs. Each color is one measurement on its way to the switches.
+One DSP core finishes a measurement before it starts the next. The FPGA has a separate circuit for each job, so a new measurement enters at every step.
+Neither is better for everything. The DSP is faster to program, and the FPGA is faster to react.
+Same four jobs, two chips
+Every step is drawn with the same length. In a real design they differ.
+Three platforms, three jobs
+Xilinx ZCU104
+Real-time SHE controller
+Selective harmonic elimination on programmable logic, running in real time
+Fixed-point design with AXI interfaces and a host link
+Basis of a U.S. provisional patent application
+Nexys A7
+PWM and live demonstrations
+PWM patterns written by hand in Verilog, with dead time
+Switching pattern updated while the hardware keeps running
+ADC and DAC interfaces, with serial links for debugging
+TI C2000 F28379D
+Closed-loop current control
+Phase-locked loop for grid synchronization
+Proportional-resonant and PI current control
+Sensor sampling and gate signals for the SiC inverter and the shunt active filter
+What happens in every control cycle
+Measure Sensor boards feed the ADC
+Synchronize A phase-locked loop finds the grid angle
+Decide The controller sets the next voltage
+Switch PWM with dead time drives the gates
+Check DAC channels show internal signals on the scope
+Two switches that must never meet
+If both switches of a leg turn on together, they short the DC supply. So the code leaves a short gap, called dead time, before either one turns on.
+I write this logic by hand in Verilog. Widen the gap to see what it takes from each pulse.
+Work out the dead time for your own MOSFET
+PWM with dead time
+The reference meets the carrier and sets the gates. In the red gaps both switches are off.
+ADC: from voltage to numbers
+Drawn for an input of 0 to 3.3 V.
+ADC: how the controller sees
+A controller can only work with numbers. The ADC measures the sensor voltage at fixed moments and rounds each value to the nearest step.
+More bits make the steps smaller. More samples per cycle catch faster changes, which matters when the target is a harmonic. With 12 bits there are 4,096 steps, less than 1 mV each.
+My ADC capture, plotted in MATLAB This is a sensor signal after my own ADC board, sampled by the controller and plotted in MATLAB. See the ADC and DAC boards .
+DAC: how I see inside
+I cannot put a probe on a number inside a chip. The DAC turns that number back into a voltage, so I can watch it on the oscilloscope beside the real waveforms.
+Its output moves in steps, one for each update. A small filter smooths them, and adds a short delay.
+DAC: from numbers to voltage
+Change how often the output is updated.
+DAC output on the oscilloscope The same signal, sent back out through my DAC board. It has two chips and eight outputs, so eight internal signals can be watched together.
+Complementary gate signals on the oscilloscope Tested before it meets power
+I check each part of the chain alone: code in simulation, then the ADC and DAC path, then the gate signals, and only then the power stage at low voltage.
+Tools: Vivado, Code Composer Studio, MATLAB/Simulink, PLECS, LTspice, PSCAD and Python.
+## Page /publications.html (Publications)
+Publications
+Seven journal papers and 20 conference papers. 141 citations and an h-index of 7 on Google Scholar in December 2026.
+All publications
+Journal Conference Select a year to filter the list
+Download all published papers as one BibTeX file
+No access to a paper? Choose “Request the PDF” under it and I will email you a copy.
+Citations by year
+141 citations in total on Google Scholar , December 28, 2026. The bars show the 136 that Scholar lists by year.
+Patent applications
+Selective Harmonic Elimination Pulse-Width Modulation Control. U.S. provisional application, filed November 18, 2026. Co-inventor, University of Michigan.
+System and Method for Real-Time Harmonic Elimination in Power Converters Using Sliding Mode Control. Indian application 202611088902, filed July 21, 2026. P. Kalkal and A. V. Ravi Teja, IIT Ropar.
+## Page /calculators.html (Tools)
+Tools
+Free tools for power electronics. Most show the formula and the reason beside each result, and none needs a sign-in.
+Switching patterns Harmonics Control Power stage Inductors and capacitors Short notes Downloads
+Switching patterns
+SHE-PWM calculator
+Finds switching angles that remove chosen harmonics from a two-level inverter, then shows the waveform, spectrum, THD and switching times.
+From my paper on switching-angle solutions, IEEE JESTPE, 2024
+PWM comparison
+Sine PWM, space vector PWM, SHE and SHM side by side. Set a limit such as 5% and see how far up SHM can hold the harmonics.
+Same fundamental and same number of switchings for all four.
+Multilevel inverter angles
+Staircase voltage, switching angles and THD for 3 to 13 levels, with nearest level control or harmonic elimination.
+For cascaded H-bridge cells with equal DC voltages.
+Harmonics
+Waveform analyzer
+Open a CSV file from your oscilloscope and see its spectrum, RMS, THD and an IEEE 519 check.
+The file stays on your computer. Nothing is uploaded.
+Harmonics and IEEE 519 check
+Type or paste measured harmonics to get THD and TDD, and see which orders are over the limit.
+Current limits for systems from 120 V to 69 kV.
+Shunt active filter sizing
+From the load harmonics to the filter current, kVA rating, DC voltage, inductor and DC capacitor.
+For a three-phase, three-wire filter.
+Control
+Verilog from switching angles
+Type your angles, clock and dead time, and get three-phase gate code for an FPGA with a test bench.
+For fixed angles. Simulate it before you connect power.
+Current controller and PLL gains
+PR or PI gains from your inductor and control rate, the phase margin, the lines for your code, and the gains for a phase-locked loop.
+Shows the simulated current as you change the gains.
+Sensor to ADC scaling
+From a LEM current or voltage sensor to the number in your code: resistor, gain, offset, resolution and clipping.
+For the LEM LA 55-P and LV 25-P, the sensors on my boards.
+Power stage
+DC-DC converter design
+Duty cycle, inductor, capacitor and switch stress for a buck, boost or buck-boost converter, with the waveforms.
+For continuous conduction with ideal parts.
+MOSFET loss and heat sink
+Conduction, switching and dead-time loss in an inverter, its efficiency, and the heat sink that it needs.
+For sinusoidal PWM with SiC or silicon MOSFETs.
+Gate resistor and dead time
+Gate current, switching speed and driver power, then a safe dead time in nanoseconds and in clock counts.
+For the MOSFETs of one inverter leg.
+Inductors and capacitors
+Inductor and filter theory, with numbers
+Change a value and follow the design step by step: turns, air gap, wire and fit for an inductor, then resonance, damping and ripple for an LCL filter.
+Each step gives the formula and the reason for it.
+Inductor design and winding calculator
+Turns, air gap, flux density, winding layers, copper loss and fit for any core. It also searches TDK ETD cores for the cheapest or smallest design.
+A screening tool: check core loss, fringing and temperature rise on the bench. Opens on its own site.
+DC-link capacitor
+Capacitance and ripple current for a single-phase or three-phase inverter, worked out from the switching waveform.
+Shows why a single-phase inverter needs a larger one.
+MMC cell capacitor
+Cell voltage, arm current, energy swing, cell capacitance and arm inductor for a modular multilevel converter.
+For half-bridge cells with the circulating current controlled.
+Short notes
+Common questions, answered on one page each.
+What is selective harmonic elimination? How a few chosen switching instants remove harmonics that a filter would otherwise have to take out.
+Which PWM method should I use? A short guide to choosing between sine PWM, space vector PWM, SHE and SHM.
+How do I choose the dead time? Why both switches must wait, how long, and what the wait costs.
+THD or TDD: which one matters? Two numbers for the same harmonics, and why the IEEE 519 current limits use the second.
+Cite these tools
+If a calculator helps your paper or report, you can cite it like this. The same page has the full package to download and use offline.
+Kalkal, P. (2026). Power electronics web tools (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25737067
+Open it on Zenodo
+Downloads
+Example code, a test waveform and my reference list.
+PowerWave X
+An Android app I am building to learn power electronics with live waveforms and theory. It is in closed testing.
+## Page /powerwave.html (PowerWave X)
+A converter bench on your phone
+PowerWave X is an Android app I am building for students, teachers and engineers who learn power electronics from still figures.
+In closed testing on Google Play
+Try the idea: a buck converter
+Change the duty ratio and the output voltage follows.
+Input 24 V
+Duty
+Ideal output
+What is inside
+Live simulations
+Change a value and the converter waveforms respond.
+PWM and harmonics
+PWM methods, waveform analysis and harmonic spectra.
+Basic to advanced
+Each topic starts simple and goes deeper when you are ready.
+Fully offline
+The app needs no internet connection and collects no personal data.
+PowerWave X is an independent project.
+## Page /awards.html (Awards and certificates)
+Awards and certificates
+Newest first. Select a certificate to see it larger.
+Peer review Certificates Courses and training
+2026
+Best Paper Award
+IEEE Industrial Electronics Society ONCON 2026. One of 21 papers chosen from 148, for a front end for megawatt truck chargers.
+Postdoctoral Commercialization Fellow
+I am one of twelve researchers named in the University of Michigan Innovation Partnerships 2026 Impact Report. The fellowship, from the state’s Technology Transfer Talent Network (T3N), helps bring my controller for grid inverters towards real products.
+Page 21 of the report. Outline added.
+2025
+GRID-INDIA Power System Award, 2025–26
+Doctoral category, for my Ph.D. research. One of 15 awardees from 109 applications. Presented at IIT Hyderabad in December 2025.
+Outstanding Ph.D. Thesis
+Third prize, IEEE Industrial Electronics Society ONCON 2025.
+2024
+International Travel Support, ANRF
+The Anusandhan National Research Foundation, Government of India, formerly SERB, selected my application and funded my travel to Chicago for IECON 2024, the 50th annual conference of the IEEE Industrial Electronics Society. I presented there and also volunteered.
+Top part of the ANRF order, January 2025. Outline added.
+2022
+IEEE IES SYPA, Brussels
+SYPA is the Students and Young Professionals Paper Assistance of the IEEE Industrial Electronics Society. I received it at IECON 2022 for my paper on reducing many harmonics with only two switchings per quarter cycle, and I gave a three-minute talk on the work. This is the group on stage at the gala dinner.
+Watch my talk See the certificate Read the announcement
+2019
+MHRD Doctoral Fellowship, 2019–24
+Government of India, for my Ph.D. at IIT Ropar.
+2017
+Gold Medal, M.Tech.
+First position in Electrical Engineering, Kurukshetra University. The certificate records it as the University Medal.
+2015
+TEQIP Merit Fellowship, 2015–17
+For my M.Tech. at Kurukshetra University.
+Peer review
+Editors ask researchers to judge new papers before they are published. I have completed 73 reviews for three IEEE journals.
+IEEE Transactions on Industrial Electronics 52 reviews, since 2024 IEEE Transactions on Power Electronics 11 reviews IEEE Access 10 reviews, since 2020
+Certificates
+Presentation, IEEE SEFET 2026 Harmonic controllability with two switching angles Presentation, IEEE IECON 2024 Chicago, November 3 to 6, 2024 Internship, Climate Connect Digital Carbon markets, July 2022 to March 2023 IES Paper Assistance (SYPA), IECON 2022 Brussels, October 17 to 20, 2022
+Courses and training
+University at Buffalo Electric Power Systems, 95%
+Google Technical Support Fundamentals, 100%
+Google Crash Course on Python
+Google Foundations of Project Management
+University of Copenhagen The Sustainable Development Goals, 92.5%
+Entuple and NANATOM ANSYS Workbench, dynamic analysis and simulation-based product design
+GZSCCET Bathinda, 2017 Workshop on smart grids, renewable integration and energy storage
+Panipat Thermal Power Station, 2014 Training in thermal power generation
+POWERGRID, 2012 and 2013 Training at the 400 kV substation in Jhajjar
+In the news
+IIT Ropar Achievements, Department of Electrical Engineering
+Adgully, 2019 Kaun Banega Crorepati 11 and the calf named Soni
+India.com, 2019 Kaun Banega Crorepati 11, episode of November 18
+## Page /videos.html (Videos)
+Talks and demonstrations
+Research talks, the lab I trained in, and one evening on television.
+Selective harmonic elimination and mitigation IEEE Industrial Electronics Society channel, IECON 2022, 3 minutes Watch on YouTube Selective harmonic self-elimination for a five-level inverter IEEE Industrial Electronics Society channel, PESGRE 2025. Presented by Sayantika Mukherjee; I am a co-author Watch on YouTube Inside the EDGE Lab at IIT Ropar Dr. A. V. Ravi Teja introduces the lab where I did my Ph.D. Watch on YouTube
+With Amitabh Bachchan on the set.
+Season 11, episode 66, first shown on November 18, 2019. The full episode is on the official KBC India channel, in Hindi.
+6:50 I take the hot seat
+7:33 My village and the plan to power it
+32:18 Amitabh Bachchan names our calf Soni
+Where I have presented
+2026 IEEE ONCON Online
+2026 IEEE SEFET VNIT Nagpur, India
+2025 IEEE ONCON Online, doctoral thesis prize talk
+2024 IEEE IECON Chicago, USA, also as a volunteer
+2022 IEEE IECON Brussels, Belgium, two papers and the SYPA talk
+2022 IEEE ICELIE Brussels, Belgium
+2021 IEEE IECON Toronto, Canada, presented online
+2017 IEEE ISPCC Solan, India
+2017 IEEE ICSTM Chennai, India
+More videos
+## Page /journey.html (My journey)
+From a village in Haryana to Michigan
+I started with the question of how to power my village. Today I design converters that connect to the grid. These are the places in between.
+Where it started Gaddi Kheri, Haryana
+A village and its power supply
+I come from Gaddi Kheri, a village in Rohtak district. How to give it reliable electricity is a question I have carried through my studies.
+Maharshi Dayanand University
+Learning electrical engineering
+I did my B.Tech. at Maharshi Dayanand University. In the summers I trained at a 400 kV POWERGRID substation in Jhajjar, and in my last semester at the Panipat Thermal Power Plant. That is where I first saw power at full scale.
+2015 – 2017 Kurukshetra, Haryana
+First research, first papers
+For my M.Tech. at Kurukshetra University I worked on microgrids: generation, scheduling and load management. I published my first two conference papers and finished first in my class, with the Gold Medal.
+2019 Mumbai, on television
+Taking my village to prime time
+Early in my Ph.D. I appeared on Kaun Banega Crorepati, Season 11, and spoke about powering my village with biogas and solar energy. Our cow Saloni had just had a calf, and Amitabh Bachchan named it Soni. Watch the episode
+IIT Ropar
+A Ph.D. on switching patterns
+At IIT Ropar, with Dr. A. V. Ravi Teja in the EDGE Lab, I worked on selective harmonic control. I introduced a sliding-mode way to solve the switching equations, graphical methods, and the negative modulation index. I helped set up the laboratory, wrote the PWM in Verilog and tested it on inverters. I also taught tutorials and laboratory sessions for five years and mentored five M.Tech. students.
+The village idea became research too. My IEEE Access paper plans round-the-clock solar and biogas power for Gaddi Kheri and neighboring Taja Majra.
+July 2022 – March 2023 Remote
+Carbon markets
+Alongside the Ph.D. I worked as an intern at Climate Connect Digital, on data tools for carbon-market analytics and forecasting.
+Grand-Place, Brussels
+Taking the work abroad
+I presented at IEEE IECON in Brussels and received the IEEE IES SYPA award.
+Chicago
+Back at IECON
+I presented at IEEE IECON in Chicago with an ANRF travel grant from the Government of India, and I also worked there as a volunteer.
+IIT Bombay
+From theory to vehicle charging
+At IIT Bombay’s PEARL Lab I built the models and control architecture for a 100 kW bidirectional EV charger, and started work on a modular multilevel converter.
+December 2025 Hyderabad
+A national award for the thesis
+GRID-INDIA, which operates the national grid, recognized my doctoral work at the International Conference on Power Systems at IIT Hyderabad.
+University of Michigan–Flint
+Building the whole bench
+At the University of Michigan–Flint, with Dr. S. Ali Arefifar and Dr. Shima Afshar, I build converters from the bare board up: SiC inverter, sensor PCBs, active harmonic filter and FPGA control. In 2026 the university selected me as a Postdoctoral Commercialization Fellow .
+Outside the lab
+Chess
+IIT Ropar champion in 2021 and Jaypee Solan champion in 2019. I played for Kurukshetra University, Maharshi Dayanand University and IIT Ropar.
+Online I mostly play crazyhouse, where captured pieces come back into the game. My rating is above 2000.
+Free Fire
+After the lab I also play Free Fire, a battle royale game on the phone.
+Campus prizes
+First prize in the stock-market game at Advitiya 2020, and second prize in Hindi essay writing at IIT Ropar.
+## Page /contact.html (Contact)
+Contact
+Write to me about a collaboration, a position or a paper. You can also request my resume.
+Send a message
+I read every message myself and reply by email.
+Request my resume
+I look at each request and send the resume by email.
+The forms need JavaScript. You can write to pratikkalkal@ieee.org instead.
+Your information
+What you write here goes to my email and a private Google Sheet. I use it only to answer you, and I do not share it. Write to me if you want it deleted.
+This site counts visits, and clicks on papers, downloads and tools, with GoatCounter. It uses no cookies and does not tell me who you are. The “Was this useful?” buttons save only your answer, your comment and the page name.
+## Page /downloads.html (Downloads)
+Downloads
+Small files that you can open, read and change.
+Verilog: three-phase gates from switching angles
+Example with five SHE angles at an index of 0.85, a 100 MHz clock and 500 ns dead time. Make one with your own angles .
+Download angle_pwm.v, 2 KB
+Verilog test bench
+Runs one cycle, checks that the two switches of a leg never overlap, and measures the dead time.
+Download angle_pwm_tb.v, 800 bytes
+Python: SHE angles for a two-level inverter
+Finds the angle sets for positive and negative modulation index. Needs only NumPy.
+Download she_two_level.py, 3 KB
+Test waveform
+A computed rectifier-type current with known harmonics: six cycles at 60 Hz, 20,000 samples. Its THD is 25.96%, so you can check your own FFT with it.
+Download example-load-current.csv, 373 KB
+My published papers in BibTeX
+For your reference manager.
+Download kalkal-papers.bib, 6 KB
+Before you use them
+They are free for study and research, without any warranty. Simulate the code and test it at low voltage before you connect real power. If a file helps your paper, please cite the matching one from my publications .
+## Page /note-she.html (What is selective harmonic elimination?)
+All notes
+What is selective harmonic elimination?
+A two-level voltage with five angles in each quarter cycle, and its harmonics in percent of the fundamental. The 5th, 7th, 11th and 13th are gone. An inverter can only connect its output to plus or minus the DC voltage. So its voltage is a train of pulses, and a train of pulses has harmonics. Normal PWM pushes these harmonics to high frequency by switching fast. In high-power converters fast switching costs too much energy.
+Selective harmonic elimination, or SHE, takes another way. It switches only a few times in each cycle, but at exactly the right moments.
+The idea
+Every switching instant adds its own share to every harmonic. If the instants are chosen well, the shares cancel each other. With five angles in a quarter cycle we have five free choices. One sets the output voltage, and each of the other four removes one harmonic.
+In a three-phase inverter the multiples of three cancel by themselves in the line voltage. So the five angles remove the 5th, 7th, 11th and 13th.
+What is difficult
+The equations contain cosines of the angles, so they are nonlinear. There can be several answers, one answer or none, and a normal solver needs a good starting point. This is where most research has gone, including my work with sliding modes and the negative modulation index , which gives extra solutions.
+What it does not do
+The energy does not disappear. The harmonics just above the removed ones become larger, as the 17th and 19th show in the picture. They are easier to filter, because an inductor blocks high frequency better.
+Find angles with the SHE calculator Compare it with other PWM methods
+Next note: Which PWM method should I use?
+## Page /note-pwm.html (Which PWM method should I use?)
+All notes
+Which PWM method should I use?
+There is no best method. It depends on how often your devices may switch in one cycle of the output.
+Method Highest index Good when Weak point
+Sine PWM 1.00 You switch fast and want simple control Uses the DC voltage poorly
+Space vector PWM 1.15 You switch fast and need the full voltage Low harmonics return at low switching rates
+SHE depends on the angles You can switch only a few times per cycle Angles are solved in advance, slower response
+SHM depends on the angles You must meet a harmonic limit with few switchings Same as SHE, and a harder search
+A simple way to decide
+Divide the switching frequency by the output frequency.
+Above about 40: use space vector PWM. The harmonics are far away and a small filter removes them.
+Between about 15 and 40: space vector PWM still works. Synchronize the carrier with the output, and compare it with SHE.
+Below about 15: look at SHE and SHM first. Here the place of every single switching matters.
+These numbers are my rule of thumb, not a standard. They move with the filter, the devices and the grid code.
+SHE or SHM?
+SHE makes a few harmonics exactly zero. But a grid code does not ask for zero, it asks for “below the limit”. SHM uses this freedom and controls more harmonics with the same angles, when a solution exists. If one harmonic must vanish because it hits a resonance, use SHE.
+Compare all four with your own numbers
+Next note: How do I choose the dead time?
+## Page /note-dead-time.html (How do I choose the dead time?)
+All notes
+How do I choose the dead time?
+One switch turns off, both wait, then the other turns on. The two switches of an inverter leg sit in series across the DC supply. If both conduct together, even for a very short time, they short the supply and can fail. A MOSFET does not turn off at once, so we wait a little before the other one turns on. This wait is the dead time.
+How long?
+The slowest turn-off must finish before the fastest turn-on begins. Take these from the datasheets:
+the longest turn-off delay and fall time of the MOSFET
+its shortest turn-on delay, which helps you
+the delay difference between your two gate drivers
+t = ( t off + t fall − t on + driver difference ) · 1.2
+An example: 30 + 15 − 15 + 25 = 55 ns, and with 20% margin 66 ns. With a 100 MHz clock this is 7 ticks. Your gate resistor makes the MOSFET slower than the datasheet, so check the real edges on an oscilloscope.
+What does it cost?
+During the wait the current decides the output voltage, not your controller. A little voltage is lost in every switching cycle, and the loss changes sign with the current. This creates 5th and 7th harmonics in a three-phase inverter. At 20 kHz a dead time of 500 ns is already 1% of the DC voltage.
+The current also flows through the body diode while both switches are off. In silicon carbide this diode drops about 4 V, so a long dead time also makes heat.
+So: start long, measure, and then shorten it step by step.
+Work out the dead time for your MOSFET Get Verilog code with dead time
+Next note: THD or TDD: which one matters?
+## Page /note-thd-tdd.html (THD or TDD: which one matters?)
+All notes
+THD or TDD: which one matters?
+The harmonic current falls by half at light load, yet the THD rises. The TDD follows the current. The maximum demand current here is 100 A. Both numbers describe the same harmonic current. They only compare it with different things.
+THD = harmonics / fundamental current now TDD = harmonics / maximum demand current
+Why THD can mislead
+Think of a drive that runs at light load. Its fundamental current is small, so even small harmonics look large in percent. The THD may show 15%, although the grid hardly notices. At full load the same drive shows 6%, but it sends twice as much harmonic current into the grid.
+The transformer and the neighbors feel amperes, not percent. TDD divides by a fixed number, the maximum demand current, so it follows the amperes.
+What does IEEE 519 use?
+For current, IEEE 519-2022 uses TDD and limits each harmonic in percent of the maximum demand current. The limit depends on how strong the grid is at your connection. For voltage it uses THD, because the voltage is nearly constant.
+The limits apply at the point where your plant meets the utility grid. They are not a test for one machine inside the plant.
+Which one should I report?
+In a paper, give the THD together with the load at which you measured it. For a grid study, give the TDD and say which demand current you used.
+Check your harmonics against IEEE 519 Analyze a waveform from your oscilloscope
+Next note: What is selective harmonic elimination?
+## All papers (page /publications.html)
+Journal, 2026: Active Harmonic Filters: Evolution from Classical to Advanced Engineering Practices – A Comprehensive Review. P. Kalkal, A. Hamadi, S. Afshar, S. A. Arefifar. Electric Power Systems Research, vol. 265, art. 114218. https://doi.org/10.1016/j.epsr.2026.114218
+Journal, 2026: Novel Graphical Method for Uncovering Multiple Harmonic Mitigation Solutions at Ultra-Low Switching in Multilevel Inverters. S. Mukherjee, P. Kalkal, A. V. Ravi Teja. IEEE Transactions on Industrial Electronics, vol. 73, no. 6, pp. 8090–8100. https://doi.org/10.1109/TIE.2026.3651373
+Journal, 2025: The Negative Modulation Index: A Key for Augmenting Solutions in Selective Harmonic Elimination and Mitigation Strategies. P. Kalkal, A. V. Ravi Teja. IEEE Transactions on Industrial Electronics, vol. 72, no. 7, pp. 6615–6624. https://doi.org/10.1109/TIE.2024.3511142
+Journal, 2025: A Novel Selective Harmonic Mitigation PWM Technique With THD Minimization Using Second-Order Sliding Modes. P. Kalkal, A. V. Ravi Teja. IEEE Transactions on Industrial Electronics, vol. 72, no. 1, pp. 38–48. https://doi.org/10.1109/TIE.2024.3401205
+Journal, 2024: A Novel Graphical Technique for Multiple Harmonic Mitigation in a Two-Level Inverter With Only Two Switching Angles. P. Kalkal, A. V. Ravi Teja. IEEE Journal of Emerging and Selected Topics in Power Electronics, vol. 12, no. 3, pp. 3052–3062. https://doi.org/10.1109/JESTPE.2024.3380576
+Journal, 2024: Selective Harmonic Elimination PWM Technique Based on Higher Order Sliding Modes: Generalized Formulation. P. Kalkal, A. V. Ravi Teja. IEEE Journal of Emerging and Selected Topics in Power Electronics, vol. 12, no. 1, pp. 631–640. https://doi.org/10.1109/JESTPE.2023.3342125
+Journal, 2022: A Sustainable Business Framework Using Solar and Bio-Energy to Instate Incessant Power in Rural India: Optimal Scheduling, Smart Metering, and Economic Viability. P. Kalkal, A. V. Ravi Teja. IEEE Access, vol. 10, pp. 11021–11035. https://doi.org/10.1109/ACCESS.2022.3145710
+Conference, 2026: Grid-Current-Constrained Selective Harmonic Mitigation Front End for Megawatt Truck Chargers. P. Kalkal, S. Afshar, S. A. Arefifar. IEEE ONCON 2026, proceedings pending
+Conference, 2026: Power Quality of AC–DC Front Ends for 800-V DC AI Data Centers Under Dynamic Training Loads. P. Kalkal, S. Afshar, S. A. Arefifar. IEEE ONCON 2026, proceedings pending
+Conference, 2026: Coordinated Reactor and Switching-Angle Design for Grid-Connected Fixed-Angle Selective Harmonic Mitigation. P. Kalkal, S. Afshar, S. A. Arefifar. IEEE ONCON 2026, proceedings pending
+Conference, 2026: A Comparison of Carrier-Based and Programmed Pulsewidth Modulation Techniques. P. Kalkal, A. V. Ravi Teja. IEEE ONCON 2026, proceedings pending
+Conference, 2026: Supercapacitor Energy-Buffer DC–DC Converter for AI Racks on 800-V DC Distribution. . IEEE ONCON 2026, proceedings pending
+Conference, 2026: Dynamic Performance of Phase-Controlled Fixed-Angle SHM for Grid-Connected Two-Level Inverters. . ICEET 2026, proceedings pending
+Conference, 2026: Comparative Analysis of Nearest Level Control for MMCs Under Low Modulation Index with SHE-PWM and SHM-PWM Techniques. . IEEE PEDES 2026, proceedings pending
+Conference, 2026: Capacitor Voltage Balancing in Asymmetrical MMC with Nearest Level Control. . IEEE PEDES 2026, proceedings pending
+Conference, 2026: Harmonic Controllability and Feasibility Limits Using Two Switching Angles. P. Kalkal, S. A. Arefifar. IEEE SEFET 2026. https://doi.org/10.1109/SEFET69291.2026.11687400
+Conference, 2026: Design and Analysis of a General SHM Technique for a 5-Level CHB MLI with Practical DC Sources. A. Dhiman, P. Kalkal, A. V. Ravi Teja. IEEE SEFET 2026. https://doi.org/10.1109/SEFET69291.2026.11687377
+Conference, 2025: Graphical Analysis for Finding Multiple Solution Points of Selective Harmonic Elimination in a Two-Level Inverter. S. Mukherjee, P. Kalkal, A. V. Ravi Teja. IEEE PESGRE 2025. https://doi.org/10.1109/PESGRE65581.2025.11521485
+Conference, 2025: Selective Harmonic Self-Elimination with Curve Fitting Method for a Five-Level Single-Phase Inverter with Fixed DC Voltage. S. Mukherjee, P. Kalkal, A. V. Ravi Teja. IEEE PESGRE 2025. https://doi.org/10.1109/PESGRE65581.2025.11521630
+Conference, 2024: Enhanced Modulation Index Range for Mitigation of 5th and 7th Harmonics in a Five-Level Three-Phase Inverter. P. Kalkal, A. V. Ravi Teja. IEEE IECON 2024. https://doi.org/10.1109/IECON55916.2024.10905291
+Conference, 2024: Selective Harmonic Control in Two-Level Inverters with Three Switching Angles Using a Graphical 3D to 2D Approach. S. Mukherjee, P. Kalkal, A. V. Ravi Teja. IEEE IECON 2024. https://doi.org/10.1109/IECON55916.2024.10905774
+Conference, 2022: A Graphical Approach in Selective Harmonic Elimination for Simultaneous Reduction of Multiple Harmonics and Overall THD. A. Kumar, P. Kalkal, A. V. Ravi Teja. IEEE IECON 2022. https://doi.org/10.1109/IECON49645.2022.9968814
+Conference, 2022: An Approach in Selective Harmonic Mitigation Technique for Reduction of Multiple Harmonics with Only Two Switchings Per Quarter. P. Kalkal, A. V. Ravi Teja. IEEE IECON 2022. https://doi.org/10.1109/IECON49645.2022.9968472
+Conference, 2022: Sine Averaging and Duty Ratio Approach PWM Techniques at Low Switching Frequencies. P. K. Meena, N. Meena, P. Kalkal, A. V. Ravi Teja. IEEE ICELIE 2022. https://doi.org/10.1109/ICELIE55228.2022.9985414
+Conference, 2021: Islanded Mode Microgrid Using Stirling Based Biogas Generator and Solar PV Systems. P. Kalkal, A. V. Ravi Teja. IEEE IECON 2021. https://doi.org/10.1109/IECON48115.2021.9589987
+Conference, 2017: Transition from Conventional to Modern Grids: Modern Grid Include Microgrid and Smartgrid. P. Kalkal, V. K. Garg. IEEE ISPCC 2017. https://doi.org/10.1109/ISPCC.2017.8269679
+Conference, 2017: Simulation of Microgrid with Load Management. P. Kalkal, V. K. Garg. IEEE ICSTM 2017. https://doi.org/10.1109/ICSTM.2017.8089211
