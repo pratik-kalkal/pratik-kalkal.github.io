@@ -35,3 +35,34 @@ img/zynq.jpg
 Xilinx XCZU5EG SFVC784AAZ on PCB, photo by Pedant01, unchanged apart from recompression.
 Source: https://commons.wikimedia.org/wiki/File:Xilinx_XCZU5EG_SFVC784AAZ_on_PCB.jpg
 Licence: Creative Commons Attribution-Share Alike 3.0 Germany, https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+
+img/place-mdu.jpg
+Tagore Auditorium at Maharshi Dayanand University, Rohtak. Photo by Madansahil, cropped and resized.
+Source: https://commons.wikimedia.org/wiki/File:Tagore_auditorium_mdu_rohtak.jpg
+Licence: Creative Commons Attribution-ShareAlike 3.0, https://creativecommons.org/licenses/by-sa/3.0/ (this cropped version has the same licence)
+
+img/place-ropar.jpg
+IIT Ropar sign and the main building of its transit campus. Photo by Kunal Sachdeva, cropped and resized.
+Source: https://commons.wikimedia.org/wiki/File:IIT_Ropar_-_Main_Building_of_the_Transit_Campus.JPG
+Licence: Creative Commons Attribution-ShareAlike 3.0, https://creativecommons.org/licenses/by-sa/3.0/ (this cropped version has the same licence)
+
+img/place-brussels.jpg
+Town Hall and guildhouses on the Grand-Place in Brussels. Photo by iMahesh, cropped and resized.
+Source: https://commons.wikimedia.org/wiki/File:Grand-Place_(Brussels)_-_View_of_the_Brussels_Town_Hall_and_adjacent_Baroque_guildhouses.jpg
+Licence: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (this cropped version has the same licence)
+
+img/place-chicago.jpg
+Chicago skyline at dusk seen from the park. Photo by Diego Delso, cropped and resized.
+Source: https://commons.wikimedia.org/wiki/File:Skyline_de_Chicago_desde_el_centro,_Illinois,_Estados_Unidos,_2012-10-20,_DD_06.jpg
+Licence: Creative Commons Attribution-ShareAlike 3.0, https://creativecommons.org/licenses/by-sa/3.0/ (this cropped version has the same licence)
+
+img/place-bombay.jpg
+Main building of IIT Bombay at the end of a tree-lined road. Photo by Shishirdasika, cropped and resized.
+Source: https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg
+Licence: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (this cropped version has the same licence)
+
+img/place-flint.jpg
+Thompson Library at the University of Michigan–Flint. Photo by Michael Barera, cropped and resized.
+Source: https://commons.wikimedia.org/wiki/File:University_of_Michigan%E2%80%93Flint_July_2018_5_(Frances_Willson_Thompson_Library).jpg
+Licence: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (this cropped version has the same licence)
