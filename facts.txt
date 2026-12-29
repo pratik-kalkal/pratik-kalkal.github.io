@@ -1,7 +1,7 @@
 FACTS ABOUT PRATIK KALKAL, FROM HIS WEBSITE
 Name: Dr. Pratik Kalkal, Ph.D. Email: pratikkalkal@ieee.org. Resume: on request at /contact.html.
 
-## Page / (Pratik Kalkal)
+## Page /index.html (Pratik Kalkal)
 I design and build power converters, from equation to working board
 Pratik Kalkal, Ph.D. Postdoctoral Research Fellow, University of Michigan–Flint
 Inverters, multilevel converters, DC-DC converters, active front ends and active filters. My research covers solar, storage, charging and the grid, and I write the control code myself.
@@ -527,6 +527,7 @@ The forms need JavaScript. You can write to pratikkalkal@ieee.org instead.
 Your information
 What you write here goes to my email and a private Google Sheet. I use it only to answer you, and I do not share it. Write to me if you want it deleted.
 This site counts visits, and clicks on papers, downloads and tools, with GoatCounter. It uses no cookies and does not tell me who you are. The “Was this useful?” buttons save only your answer, your comment and the page name.
+If you use “Ask about my work”, your question goes through my Google script to Google Gemini, which writes the answer. I do not save the questions. Google may use them to improve its products, so please leave out personal or confidential details.
 ## Page /downloads.html (Downloads)
 Downloads
 Small files that you can open, read and change.
