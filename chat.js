@@ -1,14 +1,15 @@
-/* "Ask about my work": sends the question to my Google script, which asks Google Gemini. Nothing is loaded or sent before a visitor asks. */
+/* "Ask about my work": sends the question to my Google script, which asks Google Gemini. Nothing is loaded or sent before a visitor opens the box.
+   "Chat with me" carries messages between this page and my Telegram, through the same script. */
 {
-const API=document.currentScript.dataset.api,tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{return ''}})();
+const API=document.currentScript.dataset.api,LIVE=document.currentScript.dataset.live==='1',tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{return ''}})();
 /* Google does not allow the free Gemini tier for visitors in the EU, EEA, UK and Switzerland, so the box stays hidden there */
 const EU=/^(Europe\/(?!Istanbul|Moscow|Kiev|Kyiv|Minsk|Belgrade|Sarajevo|Skopje|Podgorica|Tirane|Chisinau|Kaliningrad|Samara|Volgograd|Saratov|Astrakhan|Ulyanovsk|Kirov|Simferopol)|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Arctic\/|America\/(Guadeloupe|Martinique|Cayenne|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte)|GB|Eire|Iceland|Poland|Portugal|WET|CET|MET|EET)/;
-if(API&&!EU.test(tz)){
+const AI=!EU.test(tz);if(API&&(AI||LIVE)){
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},PAGES=new Set('index research converters hardware control publications calculators powerwave awards videos journey contact downloads note-she note-pwm note-dead-time note-thd-tdd calc-she calc-compare calc-multilevel calc-wave calc-thd calc-ahf calc-verilog calc-gains calc-sensor calc-dcdc calc-loss calc-gate calc-magnetics calc-dclink calc-mmc'.split(' ').map(x=>x+'.html'));
-const open=el('button','ask-open','Ask about my work'),box=el('section','ask');open.type='button';open.setAttribute('aria-expanded','false');open.setAttribute('aria-controls','ask');box.id='ask';box.hidden=true;box.setAttribute('aria-label','Ask about my work');
-box.innerHTML='<div class="ask-h"><h2>Ask about my work</h2><button type="button">Close</button></div><div class="ask-l" role="log" aria-live="polite" tabindex="0"></div><form><label for="askq">Your question</label><div><input id="askq" maxlength="400" autocomplete="off" enterkeyhint="send"><button class="btn main" type="submit">Ask</button></div></form><p class="ask-n">Google Gemini writes these answers from the text of this website. They can be wrong. Google may use what you type to improve its products, so leave out personal or confidential details. <a href="contact.html">Write to me</a> for anything important.</p>';
+const NAME=!LIVE?'Ask about my work':AI?'Ask or chat with me':'Chat with me',open=el('button','ask-open',NAME),box=el('section','ask');open.type='button';open.setAttribute('aria-expanded','false');open.setAttribute('aria-controls','ask');box.id='ask';box.hidden=true;box.setAttribute('aria-label',NAME);
+box.innerHTML='<div class="ask-h"><h2>'+NAME+'</h2><button type="button">Close</button></div>'+(LIVE&&AI?'<div class="ask-t" role="tablist"><button type="button" role="tab" id="at0" aria-controls="ap0" aria-selected="true">AI assistant</button><button type="button" role="tab" id="at1" aria-controls="ap1" aria-selected="false" tabindex="-1">Chat with me</button></div>':'')+'<div class="ask-p" id="ap0"><div class="ask-l" role="log" aria-live="polite" tabindex="0"></div><form><label for="askq">Your question</label><div><input id="askq" maxlength="400" autocomplete="off" enterkeyhint="send"><button class="btn main" type="submit">Ask</button></div></form><p class="ask-n">Google Gemini writes these answers from the text of this website. They can be wrong. Google may use what you type to improve its products, so leave out personal or confidential details. <a href="contact.html">Write to me</a> for anything important.</p></div>'+(LIVE?'<div class="ask-p" id="ap1" hidden><div class="ask-l" role="log" aria-live="polite" tabindex="0"></div><form class="ask-m" hidden><label for="askm">Your email</label><div><input id="askm" type="email" maxlength="120" autocomplete="email" required><button class="btn" type="submit">Leave email</button></div></form><form><label for="askt">Your message</label><div><input id="askt" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="btn main" type="submit">Send</button></div></form><p class="ask-n">Your messages reach my phone through Google and Telegram. Leave out passwords and confidential details.</p></div>':'');
 document.body.append(open,box);
-const log=box.querySelector('.ask-l'),q=box.querySelector('input'),f=box.querySelector('form'),send=f.querySelector('button');
+const log=box.querySelector('#ap0 .ask-l'),q=box.querySelector('#askq'),f=box.querySelector('#ap0 form'),send=f.querySelector('button');
 let chat=[],busy=false,id='';try{id=sessionStorage.askid||(sessionStorage.askid=Math.random().toString(36).slice(2)+Date.now().toString(36));chat=JSON.parse(sessionStorage.ask||'[]')}catch{}
 const keep=()=>{try{sessionStorage.ask=JSON.stringify(chat.slice(-12))}catch{}};
 /* plain text only; page addresses and my own links become links */
@@ -20,6 +21,29 @@ let j={};const c=new AbortController(),k=setTimeout(()=>c.abort(),30000);
 try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id,chat:[...chat.slice(-6),{role:'user',text:t}]}),signal:c.signal});j=await r.json()}catch{}clearTimeout(k);w.remove();
 if(j.ok&&j.text){chat.push({role:'user',text:t},{role:'model',text:j.text});keep();say('model',j.text)}else{say('model',j.why==='limit'?'There were too many questions just now. Please try again later, or write to me at /contact.html.':'The answer did not come. Your question is still in the box. Try again, or write to me at /contact.html.');if(j.why!=='limit')q.value=t}
 busy=false;send.disabled=false;if(!matchMedia('(pointer:coarse)').matches)q.focus()};
-const show=o=>{box.hidden=!o;open.hidden=o;open.setAttribute('aria-expanded',o);if(o){start();log.scrollTop=log.scrollHeight;q.focus()}else open.focus()};
+let tab=0,live=null;
+const show=o=>{box.hidden=!o;open.hidden=o;open.setAttribute('aria-expanded',o);if(o){open.textContent=NAME;if(tab)live.enter();else{start();log.scrollTop=log.scrollHeight;q.focus()}}else open.focus()};
+if(LIVE){
+const P=box.querySelector('#ap1'),L=P.querySelector('.ask-l'),[mf,tf]=P.querySelectorAll('form'),ti=tf.querySelector('input'),tb=tf.querySelector('button'),mi=mf.querySelector('input'),mb=mf.querySelector('button'),page=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
+let S={id:'',m:[],n:0,t:0,mail:0,told:0};try{S={...S,...JSON.parse(sessionStorage.live||'{}')}}catch{}
+if(!S.id)S.id=crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const save=()=>{try{sessionStorage.live=JSON.stringify({...S,m:S.m.slice(-40)})}catch{}},post=async d=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);try{return await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:S.id,page,...d}),signal:c.signal})).json()}catch{return{}}finally{clearTimeout(k)}};
+const put=(k,x)=>{const p=el('p',k==='me'?'ask-u':k==='note'?'ask-w':'ask-r',x);L.append(p);L.scrollTop=L.scrollHeight;return p},add=(k,x)=>{S.m.push([k,x]);save();return put(k,x)};
+let up=0,ready=0,timer=0;
+/* asks for my answer every 4 seconds at first, then less often, and stops 20 minutes after the last message */
+const next=()=>{clearTimeout(timer);const a=Date.now()-S.t;if(!S.t||a>12e5)return;timer=setTimeout(look,document.hidden?3e4:a<18e4?4000:12000)};
+const look=async()=>{const j=await post({live:'poll',after:S.n});if(j.gone){S.t=0;save();return}for(const r of j.replies||[]){if(r.n<=S.n)continue;S.n=r.n;S.t=Date.now();S.told=2;mf.hidden=true;add('pk',r.text);if(box.hidden||!tab)open.textContent='New message from me'}
+if(S.told===0&&S.m.length&&Date.now()-S.t>6e4){S.told=1;add('note','I may be away from my phone. Leave your email and I will write to you, or keep this page open.');mf.hidden=false}next()};
+const enter=async()=>{if(!up){up=1;put('pk','Hello, this is Pratik. Write to me here. If I am free, I answer on this page.');S.m.forEach(m=>put(...m));mf.hidden=!(S.told===1&&!S.mail)}L.scrollTop=L.scrollHeight;ti.focus();
+if(!ready){const j=await post({live:'hi'});if(j.on)ready=1;else{tf.hidden=true;const p=put('note','The chat is closed right now. You can still ');const a=el('a','','write to me');a.href='contact.html';p.append(a,'.');ready=1}}};
+live={enter};
+const send2=async(d,text,b)=>{b.disabled=true;const j=await post({live:'send',...d});b.disabled=false;if(j.ok&&j.on!==false){S.t=Date.now();save();next();return 1}
+put('note',j.why==='limit'?'There were too many messages just now. Please use the contact page.':j.why==='mail'?'Please check the email address.':j.why==='off'||j.on===false?'The chat is closed right now. Please use the contact page.':'It was not sent. Your text is still in the box. Try again.');return 0};
+tf.onsubmit=async e=>{e.preventDefault();const t=ti.value.trim();if(!t||tb.disabled)return;const first=!S.m.some(m=>m[0]==='me');if(await send2({text:t},t,tb)){ti.value='';add('me',t);if(first)add('note','Sent to my phone. My answer will appear here.');window.track?.('live-chat','Wrote in the live chat')}ti.focus()};
+mf.onsubmit=async e=>{e.preventDefault();const t=mi.value.trim();if(!t||mb.disabled)return;if(await send2({mail:t},t,mb)){S.mail=1;S.told=2;mf.hidden=true;add('note','Thank you. I will write to '+t+'.')}};
+const tabs=[...box.querySelectorAll('[role=tab]')],go=i=>{tab=i;box.querySelector('#ap0').hidden=!!i;P.hidden=!i;tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1})};
+tabs.forEach((b,i)=>{b.onclick=()=>{go(i);show(true)};b.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(1-i);tabs[1-i].focus();if(1-i)enter().then(()=>0);else start()}}});
+if(!AI||S.t)go(1);next();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.t){clearTimeout(timer);look()}});
+}
 open.onclick=()=>show(true);box.querySelector('.ask-h button').onclick=()=>show(false);box.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});f.onsubmit=e=>{e.preventDefault();ask(q.value)};
 }}

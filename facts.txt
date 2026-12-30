@@ -530,9 +530,10 @@ Request my resume
 I look at each request and send the resume by email.
 The forms need JavaScript. You can write to pratikkalkal@ieee.org instead.
 Your information
-What you write here goes to my email and a private Google Sheet. I use it only to answer you, and I do not share it. Write to me if you want it deleted.
+The chat with me carries your messages to my phone through Google and Telegram. My answers stay on the server for up to six hours.
+What you write in the forms here goes to my email and a private Google Sheet. I use it only to answer you, and I do not share it. Write to me if you want it deleted.
 This site counts visits, and clicks on papers, downloads and tools, with GoatCounter. It uses no cookies and does not tell me who you are. The “Was this useful?” buttons save only your answer, your comment and the page name.
-If you use “Ask about my work”, your question goes through my Google script to Google Gemini, which writes the answer. I do not save the questions. Google may use them to improve its products, so please leave out personal or confidential details.
+If you ask the AI assistant, your question goes through my Google script to Google Gemini, which writes the answer. I do not save the questions. Google may use them to improve its products, so please leave out personal or confidential details.
 ## Page /downloads.html (Downloads)
 Downloads
 Small files that you can open, read and change.
