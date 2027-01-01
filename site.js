@@ -43,3 +43,7 @@ fetch('https://pratikkalkal.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.
 
 /* a nature quote for each day, at the end of every page */
 {const Q=[["Trees are the earth’s endless effort to speak to the listening heaven.", "Rabindranath Tagore", "Fireflies, 1928"], ["In every walk with Nature one receives far more than he seeks.", "John Muir", "Steep Trails, 1918"], ["When we try to pick out anything by itself, we find it hitched to everything else in the universe.", "John Muir", "My First Summer in the Sierra, 1911"], ["The creation of a thousand forests is in one acorn.", "Ralph Waldo Emerson", "History, 1841"], ["The Earth is my mother, and I am her child.", "Atharva Veda", "Hymn to the Earth, 12.1.12"]],n=new Date(),q=Q[Math.floor((n-n.getTimezoneOffset()*6e4)/864e5)%Q.length],a=document.getElementById('ntq');if(a){a.textContent=q[0];document.getElementById('ntc').textContent=q[1]+', '+q[2]}}
+
+/* year in the footer, and a soft edge on tables that scroll sideways */
+document.querySelectorAll('.cy').forEach(x=>{x.textContent=Math.max(2027,new Date().getFullYear())});
+document.querySelectorAll('.tb,.eq').forEach(x=>{const f=()=>x.classList.toggle('more',x.scrollLeft+x.clientWidth<x.scrollWidth-4);x.addEventListener('scroll',f,{passive:true});const o=new ResizeObserver(f);o.observe(x);if(x.firstElementChild)o.observe(x.firstElementChild)});

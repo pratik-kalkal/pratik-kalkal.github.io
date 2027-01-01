@@ -23,6 +23,14 @@ Research highlights
 17th harmonic, 45% to 2% The negative modulation index A second family of solutions with the same number of switchings. This result is for five switching angles at an index of 1 No first guess needed Sliding-mode harmonic control A method from control theory that solves the switching equations for any number of angles Two angles, up to seven harmonics Graphical methods Higher-order harmonics held within 5% by a two-level inverter, with every solution read from one graph Opposite current, cleaner grid Shunt active harmonic filter An inverter in parallel with the load supplies the harmonics, so the grid delivers close to a sine wave
 What I make
 Hardware Inverter, sensor and interface boards that I designed, assembled and debugged Converters DC to AC, DC to DC and AC to DC, multilevel inverters and shunt active filters FPGA and DSP ZCU104, Nexys A7 and TI C2000, with control code written by hand Publications 27 papers and two patent applications
+One idea you can try
+Every inverter creates unwanted harmonics. They heat transformers, disturb equipment and waste energy. Switching faster helps, but each switching event costs energy.
+I look for the exact moments to switch so that the harmful harmonics cancel, even at low switching frequency. The field is called selective harmonic elimination and mitigation, or SHE and SHM. Try it here.
+Choose when to switch, and the 5th and 7th harmonics disappear
+Output of a three-phase inverter with three switching angles. Move the slider: they stay at zero, and what remains is at higher frequency, where a small filter can remove it.
+5th harmonic
+7th harmonic
+First one left
 What I work with
 The methods, tools and instruments I use to take a converter from equations to a tested board.
 Control
@@ -59,14 +67,6 @@ Power quality analyzers and LCR meters
 High-voltage and current probes
 Electronic loads, DC supplies and isolation transformers
 Try my calculators See the FPGA and DSP work
-One idea you can try
-Every inverter creates unwanted harmonics. They heat transformers, disturb equipment and waste energy. Switching faster helps, but each switching event costs energy.
-I look for the exact moments to switch so that the harmful harmonics cancel, even at low switching frequency. The field is called selective harmonic elimination and mitigation, or SHE and SHM. Try it here.
-Choose when to switch, and the 5th and 7th harmonics disappear
-Output of a three-phase inverter with three switching angles. Move the slider: they stay at zero, and what remains is at higher frequency, where a small filter can remove it.
-5th harmonic
-7th harmonic
-First one left
 Recognition
 Best Paper Award IEEE IES ONCON 2026 GRID-INDIA Power System Award Doctoral category, 2025–26 Outstanding Ph.D. Thesis Third prize, IEEE IES ONCON 2025 IEEE IES SYPA IECON 2022, Brussels
 ## Page /research.html (Research)
@@ -309,7 +309,7 @@ Seven journal papers and 20 conference papers. 141 citations and an h-index of 7
 All publications
 Journal Conference Select a year to filter the list
 Download all published papers as one BibTeX file
-No access to a paper? Choose “Request the PDF” under it and I will email you a copy.
+No access to a paper? Choose “Request PDF” under it and I will email you a copy.
 Citations by year
 141 citations in total on Google Scholar , December 28, 2026. The bars show the 136 that Scholar lists by year.
 Patent applications
